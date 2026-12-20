@@ -10,7 +10,7 @@ const COLORS = ['#00D9B8', '#7C3AED', '#F59E0B', '#EF4444', '#818CF8'];
 
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload?.length) return (
-        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#151D2E', border: '1px solid rgba(255,255,255,0.1)', color: '#F1F5F9' }}>
+        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.10)', color: '#0F172A' }}>
             <div className="font-medium mb-1">{label}</div>
             {payload.map((p, i) => <div key={i} style={{ color: p.color }}>{p.name}: {p.value}</div>)}
         </div>
@@ -87,10 +87,10 @@ export default function AdminOverview() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Line chart */}
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Appointments — Last 30 Days</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Appointments — Last 30 Days</h3>
                     <ResponsiveContainer width="100%" height={220}>
                         <LineChart data={lineData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.04)" />
                             <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false}
                                 interval={Math.floor(lineData.length / 6)} />
                             <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
@@ -102,7 +102,7 @@ export default function AdminOverview() {
 
                 {/* Donut */}
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Appointments by Specialization</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Appointments by Specialization</h3>
                     {pieData.length === 0 ? (
                         <div className="flex items-center justify-center h-48 text-[#64748B] text-sm">No data available</div>
                     ) : (
@@ -120,7 +120,7 @@ export default function AdminOverview() {
                                     <div key={item.name} className="flex items-center gap-2 text-xs">
                                         <div className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ background: COLORS[i % COLORS.length] }} />
                                         <span className="text-[#64748B] truncate max-w-24">{item.name}</span>
-                                        <span className="font-medium text-[#F1F5F9] ml-auto">{item.value}</span>
+                                        <span className="font-medium text-[#0F172A] ml-auto">{item.value}</span>
                                     </div>
                                 ))}
                             </div>
@@ -132,10 +132,10 @@ export default function AdminOverview() {
             {/* Bar chart + Activity feed */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">New Patient Registrations</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-5">New Patient Registrations</h3>
                     <ResponsiveContainer width="100%" height={200}>
                         <BarChart data={barData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.04)" />
                             <XAxis dataKey="week" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} />
                             <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
                             <Tooltip content={<CustomTooltip />} />
@@ -145,7 +145,7 @@ export default function AdminOverview() {
                 </div>
 
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-4">Recent Activity</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-4">Recent Activity</h3>
                     {auditLogs.length === 0 ? (
                         <div className="text-sm text-[#64748B] text-center py-8">No audit events yet</div>
                     ) : (
@@ -153,11 +153,11 @@ export default function AdminOverview() {
                             {auditLogs.map((log, i) => (
                                 <motion.div key={log._id} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}
                                     className="flex items-center gap-3 p-3 rounded-xl"
-                                    style={{ background: log.isPhi ? 'rgba(245,158,11,0.08)' : 'rgba(255,255,255,0.04)' }}>
+                                    style={{ background: log.isPhi ? 'rgba(245,158,11,0.08)' : 'rgba(15,23,42,0.04)' }}>
                                     <div className="w-2 h-2 rounded-full flex-shrink-0"
                                         style={{ background: log.action === 'READ' ? '#00D9B8' : log.action === 'WRITE' ? '#7C3AED' : '#EF4444' }} />
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-xs text-[#F1F5F9] truncate">{log.description || `${log.action} ${log.resourceType}`}</div>
+                                        <div className="text-xs text-[#0F172A] truncate">{log.description || `${log.action} ${log.resourceType}`}</div>
                                         <div className="text-xs text-[#64748B]">{log.userId?.email} · {log.userId?.role}</div>
                                     </div>
                                     <div className="text-xs" style={{ color: log.isPhi ? '#F59E0B' : '#64748B' }}>

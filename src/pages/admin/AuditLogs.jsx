@@ -50,20 +50,20 @@ export default function AuditLogs() {
                     <div className="relative">
                         <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
                         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search logs..."
-                            className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none w-52"
-                            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                            className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none w-52"
+                            style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                     </div>
                     <select value={roleFilter} onChange={e => setRoleFilter(e.target.value)}
-                        className="px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                        className="px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                         <option value="all">All Roles</option>
                         <option value="patient">Patient</option>
                         <option value="doctor">Doctor</option>
                         <option value="admin">Admin</option>
                     </select>
                     <select value={actionFilter} onChange={e => setActionFilter(e.target.value)}
-                        className="px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                        className="px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                         <option value="all">All Actions</option>
                         <option value="READ">READ</option>
                         <option value="WRITE">WRITE</option>
@@ -88,7 +88,7 @@ export default function AuditLogs() {
                 <div className="card-surface overflow-x-auto">
                     <table className="w-full min-w-[800px]">
                         <thead>
-                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                            <tr style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}>
                                 {['Timestamp', 'User', 'Role', 'Action', 'Resource', 'Description', 'IP'].map(h => (
                                     <th key={h} className="text-left px-5 py-4 text-xs font-medium uppercase tracking-wider text-[#64748B]">{h}</th>
                                 ))}
@@ -102,13 +102,13 @@ export default function AuditLogs() {
                                 const timestamp = log.timestamp || log.created_date;
                                 return (
                                     <motion.tr key={log._id || log.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: Math.min(i * 0.02, 0.5) }}
-                                        style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: log.isPhi || log.is_phi ? 'rgba(245,158,11,0.04)' : 'transparent' }}
-                                        className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                        style={{ borderBottom: '1px solid rgba(15,23,42,0.04)', background: log.isPhi || log.is_phi ? 'rgba(245,158,11,0.04)' : 'transparent' }}
+                                        className="hover:bg-[rgba(15,23,42,0.04)] transition-colors">
                                         <td className="px-5 py-3.5 text-xs text-[#64748B] font-mono whitespace-nowrap">
                                             {timestamp ? new Date(timestamp).toLocaleString() : '—'}
                                         </td>
                                         <td className="px-5 py-3.5">
-                                            <div className="text-xs font-medium text-[#F1F5F9]">{email}</div>
+                                            <div className="text-xs font-medium text-[#0F172A]">{email}</div>
                                             {(log.isPhi || log.is_phi) && <span className="text-xs text-[#F59E0B]">🔒 PHI Access</span>}
                                         </td>
                                         <td className="px-5 py-3.5">

@@ -14,6 +14,7 @@ import RoleSelect from './pages/RoleSelect';
 // Patient pages
 import PatientLayout from './pages/patient/PatientLayout';
 import PatientHome from './pages/patient/PatientHome';
+import PatientReadings from './pages/patient/PatientReadings';
 import BookAppointment from './pages/patient/BookAppointment';
 import HealthRecords from './pages/patient/HealthRecords';
 import Prescriptions from './pages/patient/Prescriptions';
@@ -54,6 +55,7 @@ const AuthenticatedApp = () => {
             {/* Patient routes */}
             <Route path="/patient" element={<PatientLayout />}>
                 <Route index element={<PatientHome />} />
+                <Route path="readings" element={<PatientReadings />} />
                 <Route path="book" element={<BookAppointment />} />
                 <Route path="records" element={<HealthRecords />} />
                 <Route path="prescriptions" element={<Prescriptions />} />

@@ -49,12 +49,12 @@ export default function Consultations() {
                 <div className="relative flex-1 min-w-48">
                     <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
                     <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search patient..."
-                        className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
                 <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-                    className="px-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                    style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    className="px-4 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                    style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                     <option value="all">All Status</option>
                     <option value="completed">Completed</option>
                     <option value="confirmed">Confirmed</option>
@@ -82,7 +82,7 @@ export default function Consultations() {
                                         {patientName.charAt(0)}
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-sm font-medium text-[#F1F5F9]">{patientName}</div>
+                                        <div className="text-sm font-medium text-[#0F172A]">{patientName}</div>
                                         <div className="text-xs text-[#64748B]">{new Date(appt.startTime).toLocaleString()}</div>
                                     </div>
                                     <StatusBadge status={appt.status} />
@@ -92,17 +92,17 @@ export default function Consultations() {
                                 <AnimatePresence>
                                     {isExpanded && (
                                         <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
-                                            className="overflow-hidden border-t border-[rgba(255,255,255,0.06)]">
+                                            className="overflow-hidden border-t border-[rgba(15,23,42,0.04)]">
                                             <div className="p-4 space-y-3">
                                                 {record ? (
                                                     <>
                                                         <div className="text-xs">
                                                             <span className="text-[#64748B]">Diagnosis: </span>
-                                                            <span className="text-[#F1F5F9]">{record.diagnosis || 'N/A'}</span>
+                                                            <span className="text-[#0F172A]">{record.diagnosis || 'N/A'}</span>
                                                         </div>
                                                         <div className="text-xs">
                                                             <span className="text-[#64748B]">Notes: </span>
-                                                            <span className="text-[#F1F5F9]">{record.notes || 'No notes added'}</span>
+                                                            <span className="text-[#0F172A]">{record.notes || 'No notes added'}</span>
                                                         </div>
                                                     </>
                                                 ) : (

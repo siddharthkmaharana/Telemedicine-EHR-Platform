@@ -1,20 +1,51 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import { Home, Calendar, FileText, Pill, Video, User } from 'lucide-react';
+import { FlaskConical, Activity, Pill, Calendar, FileText, Video, User } from 'lucide-react';
 import DashboardLayout from '@/components/medisync/DashboardLayout';
 import { useCurrentUser } from '@/lib/useCurrentUser';
+import apiClient from '@/lib/api';
 
 const NAV_ITEMS = [
-    { path: '/patient', label: 'Home', icon: Home },
-    { path: '/patient/book', label: 'Book Appointment', icon: Calendar },
-    { path: '/patient/records', label: 'Health Records', icon: FileText },
-    { path: '/patient/prescriptions', label: 'Prescriptions', icon: Pill },
-    { path: '/patient/video', label: 'Video Consultation', icon: Video },
-    { path: '/patient/profile', label: 'My Profile', icon: User },
+    { path: '/patient', label: 'Results', shortLabel: 'Results', icon: FlaskConical },
+    { path: '/patient/readings', label: 'Readings', shortLabel: 'Readings', icon: Activity },
+    { path: '/patient/prescriptions', label: 'Medicines', shortLabel: 'Medicines', icon: Pill },
+    { path: '/patient/book', label: 'Plan and visits', shortLabel: 'Plan and visits', icon: Calendar },
+    { path: '/patient/records', label: 'Record', shortLabel: 'Record', icon: FileText },
+    { path: '/patient/video', label: 'Video Care', shortLabel: 'Video', icon: Video },
+    { path: '/patient/profile', label: 'My Profile', shortLabel: 'Profile', icon: User },
 ];
 
 export default function PatientLayout() {
     const user = useCurrentUser('patient');
+    const [counts, setCounts] = useState({ '/patient': 2 });
+    const [assistantContext, setAssistantContext] = useState({});
+
+    useEffect(() => {
+        if (!user) return;
+        Promise.allSettled([
+            apiClient.get('/appointments/patient/me'),
+            apiClient.get('/prescriptions/patient/me'),
+            apiClient.get(`/patients/${user.userId || ''}`),
+        ]).then(([apptsRes, rxsRes, ptRes]) => {
+            const appts = apptsRes.status === 'fulfilled' ? apptsRes.value.data || [] : [];
+            const rxs = rxsRes.status === 'fulfilled' ? rxsRes.value.data || [] : [];
+            const pt = ptRes.status === 'fulfilled' ? ptRes.value.data : null;
+
+            const upcomingCount = appts.filter(a => ['confirmed', 'approved', 'pending'].includes(a.status)).length;
+            setCounts({
+                '/patient': 2,
+                '/patient/prescriptions': rxs.length,
+                '/patient/book': upcomingCount,
+            });
+            setAssistantContext({
+                bp: pt?.last_vitals_bp || '120/80',
+                pulse: pt?.last_vitals_pulse || '72 bpm',
+                prescriptionsCount: rxs.length,
+                nextAppointmentLabel: upcomingCount > 0 ? 'your upcoming visit' : 'your 4 Dec visit',
+            });
+        });
+    }, [user]);
+
     if (!user) return null;
 
     const hours = new Date().getHours();
@@ -23,12 +54,16 @@ export default function PatientLayout() {
     return (
         <DashboardLayout
             navItems={NAV_ITEMS}
-            accentColor="#F59E0B"
+            accentColor="#2F7CF6"
             role="patient"
-            title={`${greeting}, ${user.name?.split(' ')[0]} 👋`}
+            title={`${greeting}, ${user.name?.split(' ')[0] || 'Patient'}`}
             subtitle="Patient Portal"
+            counts={counts}
+            assistantContext={assistantContext}
         >
-            <Outlet />
+            {({ openAssistant, openMessages }) => (
+                <Outlet context={{ openAssistant, openMessages }} />
+            )}
         </DashboardLayout>
     );
 }

@@ -73,9 +73,9 @@ module.exports = {
                     500: '#F59E0B',
                     600: '#D97706',
                 },
-                surface: '#0E1525',
-                elevated: '#151D2E',
-                base: '#070B14',
+                surface: '#FFFFFF',
+                elevated: '#F8FAFC',
+                base: '#F3F6FA',
             },
             keyframes: {
                 'accordion-down': {

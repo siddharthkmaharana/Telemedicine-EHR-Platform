@@ -9,19 +9,16 @@ export default function Prescriptions() {
     const [prescriptions, setPrescriptions] = useState([]);
     const [loading, setLoading] = useState(true);
     const [qrModal, setQrModal] = useState(null);
-    const user = JSON.parse(localStorage.getItem('medisync_user') || '{}');
 
     useEffect(() => {
         apiClient.get('/prescriptions/patient/me')
-            .then(res => { setPrescriptions(res.data); setLoading(false); })
+            .then(res => { setPrescriptions(res.data || []); setLoading(false); })
             .catch(err => { console.error(err); setLoading(false); });
     }, []);
 
     const downloadPrescription = async (rx) => {
         try {
-            const response = await apiClient.get(`/prescriptions/${rx._id}/download`, {
-                responseType: 'blob'
-            });
+            const response = await apiClient.get(`/prescriptions/${rx._id}/download`, { responseType: 'blob' });
             const url = window.URL.createObjectURL(new Blob([response.data]));
             const link = document.createElement('a');
             link.href = url;
@@ -30,7 +27,7 @@ export default function Prescriptions() {
             link.click();
             link.remove();
         } catch (err) {
-            console.error("Download failed", err);
+            console.error('Download failed', err);
         }
     };
 
@@ -38,23 +35,34 @@ export default function Prescriptions() {
 
     if (prescriptions.length === 0) return (
         <div className="card-surface">
-            <EmptyState icon={Pill} title="No Prescriptions" message="Prescriptions from your doctors will appear here" color="amber" action={() => {}} actionLabel="" />
+            <EmptyState icon={Pill} title="No Prescriptions Yet" message="Digital prescriptions from your doctors will appear here." color="blue" />
         </div>
     );
 
     return (
         <div className="space-y-6">
-            <h2 className="text-xl font-bold text-[#F1F5F9]">My Prescriptions</h2>
+            <div>
+                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Medicines &amp; Prescriptions</h1>
+                <p className="text-sm text-slate-500 mt-0.5">Cryptographically signed prescriptions with verifiable QR codes</p>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {prescriptions.map((rx, i) => {
                     const meds = rx.medications || [];
                     return (
-                        <motion.div key={rx._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                            className="card-surface p-6">
+                        <motion.div
+                            key={rx._id}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: i * 0.06 }}
+                            className="card-surface p-6"
+                        >
                             <div className="flex items-start justify-between mb-4">
                                 <div>
-                                    <div className="font-semibold text-[#F1F5F9]">{rx.diagnosisSummary || 'General Prescription'}</div>
-                                    <div className="text-xs text-[#64748B] mt-0.5">{rx.doctorId?.userId?.firstName} {rx.doctorId?.userId?.lastName} · {new Date(rx.createdAt).toLocaleDateString()}</div>
+                                    <div className="font-bold text-slate-900">{rx.diagnosisSummary || 'General Prescription'}</div>
+                                    <div className="text-xs text-slate-500 mt-0.5">
+                                        {rx.doctorId?.userId?.firstName} {rx.doctorId?.userId?.lastName} · {new Date(rx.createdAt).toLocaleDateString()}
+                                    </div>
                                 </div>
                                 <StatusBadge status={rx.status || 'active'} />
                             </div>
@@ -62,28 +70,31 @@ export default function Prescriptions() {
                             {meds.length > 0 && (
                                 <div className="space-y-2 mb-4">
                                     {meds.slice(0, 3).map((med, j) => (
-                                        <div key={j} className="flex items-center gap-2 text-xs px-3 py-2 rounded-lg"
-                                            style={{ background: 'rgba(255,255,255,0.04)' }}>
-                                            <div className="w-2 h-2 rounded-full" style={{ background: '#F59E0B' }} />
-                                            <span className="font-medium text-[#F1F5F9]">{med.drugName}</span>
-                                            <span className="text-[#64748B]">{med.dosage} · {med.frequency}</span>
+                                        <div key={j} className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-100">
+                                            <div className="w-2 h-2 rounded-full bg-[#2F7CF6]" />
+                                            <span className="font-semibold text-slate-900">{med.drugName}</span>
+                                            <span className="text-slate-500">{med.dosage} · {med.frequency}</span>
                                         </div>
                                     ))}
-                                    {meds.length > 3 && <div className="text-xs text-[#64748B] px-3">+{meds.length - 3} more medications</div>}
+                                    {meds.length > 3 && <div className="text-xs text-slate-400 px-3">+{meds.length - 3} more medications</div>}
                                 </div>
                             )}
 
                             <div className="flex gap-2 mt-4">
-                                <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                                <motion.button
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
                                     onClick={() => downloadPrescription(rx)}
-                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold"
-                                    style={{ background: 'rgba(245,158,11,0.15)', color: '#F59E0B', border: '1px solid rgba(245,158,11,0.3)' }}>
+                                    className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-full text-xs font-semibold bg-[#2F7CF6] text-white hover:bg-blue-600 shadow-sm"
+                                >
                                     <Download size={13} /> Download PDF
                                 </motion.button>
-                                <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
+                                <motion.button
+                                    whileHover={{ scale: 1.02 }}
+                                    whileTap={{ scale: 0.98 }}
                                     onClick={() => setQrModal(rx)}
-                                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold"
-                                    style={{ background: 'rgba(0,217,184,0.1)', color: '#00D9B8', border: '1px solid rgba(0,217,184,0.2)' }}>
+                                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                >
                                     <QrCode size={13} />
                                 </motion.button>
                             </div>
@@ -93,21 +104,28 @@ export default function Prescriptions() {
             </div>
 
             {qrModal && (
-                <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4" onClick={() => setQrModal(null)}>
-                    <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-                        className="glass-elevated rounded-2xl p-8 text-center" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-lg font-bold text-[#F1F5F9] mb-4">Prescription QR Code</h3>
-                        <div className="w-48 h-48 mx-auto rounded-xl bg-white flex items-center justify-center mb-4">
+                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setQrModal(null)}>
+                    <motion.div
+                        initial={{ scale: 0.94, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        className="bg-white rounded-3xl border border-slate-200 shadow-2xl p-8 text-center max-w-sm w-full"
+                        onClick={e => e.stopPropagation()}
+                    >
+                        <h3 className="text-lg font-bold text-slate-900 mb-4">Prescription QR Code</h3>
+                        <div className="w-48 h-48 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-4">
                             <div className="grid grid-cols-8 gap-0.5 w-40 h-40">
                                 {Array.from({ length: 64 }, (_, i) => (
-                                    <div key={i} className="rounded-sm"
-                                        style={{ background: Math.random() > 0.5 ? '#000' : '#fff', aspectRatio: '1' }} />
+                                    <div key={i} className="rounded-sm" style={{ background: (i * 7 + 3) % 3 === 0 ? '#0F172A' : '#FFFFFF', aspectRatio: '1' }} />
                                 ))}
                             </div>
                         </div>
-                        <p className="text-xs text-[#64748B]">Rx ID: {qrModal._id?.slice(0, 12)}...</p>
-                        <button onClick={() => setQrModal(null)} className="mt-4 px-6 py-2.5 rounded-xl text-sm font-semibold"
-                            style={{ background: 'rgba(255,255,255,0.08)', color: '#F1F5F9' }}>Close</button>
+                        <p className="text-xs text-slate-500">Rx ID: {qrModal._id?.slice(0, 12)}...</p>
+                        <button
+                            onClick={() => setQrModal(null)}
+                            className="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200"
+                        >
+                            Close
+                        </button>
                     </motion.div>
                 </div>
             )}

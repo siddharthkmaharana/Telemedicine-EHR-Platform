@@ -41,7 +41,7 @@ export default function DoctorVideoRooms() {
 
     return (
         <div className="space-y-6">
-            <h2 className="text-xl font-bold text-[#F1F5F9]">Video Rooms</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">Video Rooms</h2>
             {loading ? (
                 <div className="space-y-3">{[1, 2].map(i => <div key={i} className="card-surface h-28 shimmer" />)}</div>
             ) : appointments.length === 0 ? (
@@ -58,7 +58,7 @@ export default function DoctorVideoRooms() {
                                 className="card-surface p-6">
                                 <div className="flex items-start justify-between mb-3">
                                     <div>
-                                        <div className="font-semibold text-[#F1F5F9]">{appt.patientId?.userId?.firstName} {appt.patientId?.userId?.lastName}</div>
+                                        <div className="font-semibold text-[#0F172A]">{appt.patientId?.userId?.firstName} {appt.patientId?.userId?.lastName}</div>
                                         <div className="text-xs text-[#64748B] mt-0.5 flex items-center gap-1.5"><Clock size={11} />{new Date(appt.startTime).toLocaleString()}</div>
                                     </div>
                                     <StatusBadge status={appt.status} />
@@ -66,7 +66,7 @@ export default function DoctorVideoRooms() {
                                 <motion.button whileHover={canStart ? { scale: 1.02 } : {}} whileTap={canStart ? { scale: 0.97 } : {}}
                                     onClick={() => canStart && startRoom(appt._id)} disabled={!canStart}
                                     className="w-full py-3 rounded-xl text-sm font-bold flex items-center justify-center gap-2"
-                                    style={{ background: canStart ? '#7C3AED' : 'rgba(255,255,255,0.05)', color: canStart ? '#fff' : '#64748B', cursor: canStart ? 'pointer' : 'not-allowed' }}>
+                                    style={{ background: canStart ? '#2F7CF6' : 'rgba(15,23,42,0.06)', color: canStart ? '#fff' : '#64748B', cursor: canStart ? 'pointer' : 'not-allowed' }}>
                                     <Video size={16} />
                                     {canStart ? 'Start Room' : diff > 10 ? `Opens in ${Math.ceil(diff)} min` : 'Session Ended'}
                                 </motion.button>

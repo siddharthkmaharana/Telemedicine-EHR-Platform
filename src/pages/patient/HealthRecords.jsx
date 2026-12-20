@@ -12,92 +12,104 @@ export default function HealthRecords() {
 
     useEffect(() => {
         apiClient.get(`/records/${user.userId || ''}`)
-            .then(res => { setRecords(res.data); setLoading(false); })
+            .then(res => { setRecords(res.data || []); setLoading(false); })
             .catch(err => { console.error(err); setLoading(false); });
     }, []);
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-[#F1F5F9]">Health Records</h2>
-                <motion.button whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
-                    style={{ background: 'rgba(245,158,11,0.15)', color: '#F59E0B', border: '1px solid rgba(245,158,11,0.3)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Clinical Record</h1>
+                    <p className="text-sm text-slate-500 mt-0.5">AES-256 encrypted visit summaries, labs, and diagnostic reports</p>
+                </div>
+                <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#2F7CF6] text-white shadow-sm hover:bg-blue-600"
+                >
                     <Upload size={14} /> Upload Report
                 </motion.button>
             </div>
 
             {loading ? (
                 <div className="space-y-3">
-                    {[1, 2, 3].map(i => (
-                        <div key={i} className="card-surface p-5 h-20 shimmer" />
-                    ))}
+                    {[1, 2, 3].map(i => <div key={i} className="card-surface p-5 h-20 shimmer" />)}
                 </div>
             ) : records.length === 0 ? (
                 <div className="card-surface">
-                    <EmptyState icon={FileText} title="No Health Records" message="Your medical records from consultations will appear here" color="amber" />
+                    <EmptyState icon={FileText} title="No Health Records Yet" message="Your medical records from consultations and labs will appear here." color="blue" />
                 </div>
             ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Timeline */}
                     <div className="lg:col-span-2 space-y-3">
                         {records.map((record, i) => (
-                            <motion.button key={record.id} onClick={() => setSelected(record)}
-                                initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }}
-                                className={`w-full card-surface p-5 flex items-start gap-4 text-left transition-all hover:border-[rgba(245,158,11,0.3)] ${selected?.id === record.id ? 'border-[rgba(245,158,11,0.4)]' : ''}`}>
+                            <motion.button
+                                key={record._id || record.id || i}
+                                onClick={() => setSelected(record)}
+                                initial={{ opacity: 0, x: -12 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: i * 0.05 }}
+                                className={`w-full card-surface p-5 flex items-start gap-4 text-left transition-all hover:border-blue-300 ${
+                                    (selected?._id || selected?.id) === (record._id || record.id) ? 'border-blue-400 ring-2 ring-blue-100' : ''
+                                }`}
+                            >
                                 <div className="flex flex-col items-center gap-1.5 mt-1">
-                                    <div className="w-3 h-3 rounded-full" style={{ background: '#F59E0B' }} />
-                                    {i < records.length - 1 && <div className="w-px h-12" style={{ background: 'rgba(245,158,11,0.2)' }} />}
+                                    <div className="w-3 h-3 rounded-full bg-[#2F7CF6]" />
+                                    {i < records.length - 1 && <div className="w-px h-10 bg-slate-200" />}
                                 </div>
                                 <div className="flex-1">
                                     <div className="flex items-center gap-2 mb-1">
-                                        <span className="text-sm font-semibold text-[#F1F5F9]">{record.diagnosis || 'General Checkup'}</span>
-                                        <span className="flex items-center gap-1 text-xs" style={{ color: '#00D9B8' }}>
+                                        <span className="text-sm font-semibold text-slate-900">{record.diagnosis || 'General Checkup'}</span>
+                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
                                             <Lock size={10} /> PHI Encrypted
                                         </span>
                                     </div>
-                                    <div className="text-xs text-[#64748B]">{record.doctor_name} · {record.doctor_specialization}</div>
-                                    <div className="text-xs text-[#64748B] mt-0.5">{record.visit_date}</div>
+                                    <div className="text-xs text-slate-500">{record.doctor_name} · {record.doctor_specialization}</div>
+                                    <div className="text-xs text-slate-400 mt-0.5">{record.visit_date}</div>
                                 </div>
-                                <ChevronRight size={16} color="#64748B" />
+                                <ChevronRight size={16} className="text-slate-400" />
                             </motion.button>
                         ))}
                     </div>
 
-                    {/* Detail Panel */}
                     <AnimatePresence>
                         {selected && (
-                            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}
-                                className="card-surface p-6 h-fit">
+                            <motion.div
+                                initial={{ opacity: 0, x: 16 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                exit={{ opacity: 0, x: 16 }}
+                                className="card-surface p-6 h-fit"
+                            >
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-base font-semibold text-[#F1F5F9]">Record Details</h3>
-                                    <button onClick={() => setSelected(null)} className="text-[#64748B] hover:text-[#F1F5F9]">
+                                    <h3 className="text-base font-bold text-slate-900">Record Details</h3>
+                                    <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-700">
                                         <X size={16} />
                                     </button>
                                 </div>
                                 <div className="space-y-4 text-sm">
                                     <div>
-                                        <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Chief Complaint</div>
-                                        <div className="text-[#F1F5F9]">{selected.chief_complaint || 'General consultation'}</div>
+                                        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Chief Complaint</div>
+                                        <div className="text-slate-800">{selected.chief_complaint || 'General consultation'}</div>
                                     </div>
                                     <div>
-                                        <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Diagnosis</div>
-                                        <div className="text-[#F1F5F9]">{selected.diagnosis || 'See notes'}</div>
+                                        <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Diagnosis</div>
+                                        <div className="text-slate-800">{selected.diagnosis || 'See notes'}</div>
                                     </div>
                                     {selected.treatment_plan && (
                                         <div>
-                                            <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Treatment Plan</div>
-                                            <div className="text-[#F1F5F9]">{selected.treatment_plan}</div>
+                                            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Treatment Plan</div>
+                                            <div className="text-slate-800">{selected.treatment_plan}</div>
                                         </div>
                                     )}
                                     {selected.notes && (
                                         <div>
-                                            <div className="text-xs text-[#64748B] uppercase tracking-wider mb-1">Doctor Notes</div>
-                                            <div className="text-[#F1F5F9]">{selected.notes}</div>
+                                            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Doctor Notes</div>
+                                            <div className="text-slate-800">{selected.notes}</div>
                                         </div>
                                     )}
-                                    <div className="pt-2 p-3 rounded-xl" style={{ background: 'rgba(0,217,184,0.08)', border: '1px solid rgba(0,217,184,0.2)' }}>
-                                        <div className="flex items-center gap-2 text-xs" style={{ color: '#00D9B8' }}>
+                                    <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                                        <div className="flex items-center gap-2 text-xs font-medium text-emerald-700">
                                             <Lock size={12} />
                                             This record is AES-256 encrypted and HIPAA compliant
                                         </div>

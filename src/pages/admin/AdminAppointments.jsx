@@ -41,12 +41,12 @@ export default function AdminAppointments() {
                 <div className="relative flex-1 min-w-48">
                     <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
                     <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by patient or doctor..."
-                        className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
                 <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-                    className="px-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                    style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    className="px-4 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                    style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                     {['all', 'pending', 'confirmed', 'completed', 'cancelled'].map(s => (
                         <option key={s} value={s}>{s === 'all' ? 'All Status' : s.charAt(0).toUpperCase() + s.slice(1)}</option>
                     ))}
@@ -61,7 +61,7 @@ export default function AdminAppointments() {
                 <div className="card-surface overflow-x-auto">
                     <table className="w-full min-w-[700px]">
                         <thead>
-                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                            <tr style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}>
                                 {['Patient', 'Doctor', 'Date & Time', 'Specialization', 'Status', 'Actions'].map(h => (
                                     <th key={h} className="text-left px-5 py-4 text-xs font-medium uppercase tracking-wider text-[#64748B]">{h}</th>
                                 ))}
@@ -73,9 +73,9 @@ export default function AdminAppointments() {
                                 const doctorName = `${appt.doctorId?.userId?.firstName || ''} ${appt.doctorId?.userId?.lastName || ''}`;
                                 return (
                                     <motion.tr key={appt._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }}
-                                        style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
-                                        className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
-                                        <td className="px-5 py-4 text-sm font-medium text-[#F1F5F9]">{patientName}</td>
+                                        style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}
+                                        className="hover:bg-[rgba(15,23,42,0.04)] transition-colors">
+                                        <td className="px-5 py-4 text-sm font-medium text-[#0F172A]">{patientName}</td>
                                         <td className="px-5 py-4 text-sm text-[#64748B]">{doctorName}</td>
                                         <td className="px-5 py-4 text-sm text-[#64748B]">{new Date(appt.startTime).toLocaleString()}</td>
                                         <td className="px-5 py-4 text-sm text-[#64748B]">{appt.doctorId?.specialization || 'N/A'}</td>
@@ -111,7 +111,7 @@ export default function AdminAppointments() {
                         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
                             className="glass-elevated rounded-2xl p-6 w-full max-w-md" onClick={e => e.stopPropagation()}>
                             <div className="flex items-center justify-between mb-5">
-                                <h3 className="text-base font-bold text-[#F1F5F9]">Appointment Details</h3>
+                                <h3 className="text-base font-bold text-[#0F172A]">Appointment Details</h3>
                                 <button onClick={() => setSelected(null)}><X size={18} color="#64748B" /></button>
                             </div>
                             <div className="space-y-3 text-sm">
@@ -126,9 +126,9 @@ export default function AdminAppointments() {
                                         { label: 'Chief Complaint', value: selected.notes || 'N/A' },
                                         { label: 'Room Token', value: selected.roomToken ? selected.roomToken.slice(0, 20) + '...' : 'N/A' },
                                     ].map(item => (
-                                        <div key={item.label} className="flex justify-between py-2" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                                        <div key={item.label} className="flex justify-between py-2" style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}>
                                             <span className="text-[#64748B]">{item.label}</span>
-                                            <span className="font-medium text-[#F1F5F9] text-right max-w-[60%] truncate">{item.value}</span>
+                                            <span className="font-medium text-[#0F172A] text-right max-w-[60%] truncate">{item.value}</span>
                                         </div>
                                     ));
                                 })()}

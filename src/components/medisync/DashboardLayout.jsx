@@ -1,24 +1,76 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Sidebar from './Sidebar';
 import TopBar from './TopBar';
+import HealthAssistantModal from './HealthAssistantModal';
 
-export default function DashboardLayout({ navItems, accentColor, role, title, subtitle, children }) {
+export default function DashboardLayout({
+    navItems,
+    accentColor,
+    role,
+    title,
+    subtitle,
+    counts,
+    assistantContext,
+    children,
+}) {
+    const [assistantOpen, setAssistantOpen] = useState(false);
+    const [assistantMode, setAssistantMode] = useState('ai');
+    const [assistantPrompt, setAssistantPrompt] = useState('');
+
+    const openAssistant = (prompt = '') => {
+        setAssistantMode('ai');
+        setAssistantPrompt(typeof prompt === 'string' ? prompt : '');
+        setAssistantOpen(true);
+    };
+
+    const openMessages = () => {
+        setAssistantMode('messages');
+        setAssistantPrompt('');
+        setAssistantOpen(true);
+    };
+
+    const sidebarWidth = role === 'patient' ? 268 : 244;
+
     return (
-        <div className="flex min-h-screen" style={{ background: '#070B14' }}>
-            <Sidebar navItems={navItems} accentColor={accentColor} role={role} />
-            <div className="flex-1 flex flex-col min-w-0" style={{ marginLeft: 240 }}>
-                <TopBar title={title} subtitle={subtitle} />
+        <div className="flex min-h-screen bg-[#F3F6FA] text-slate-900">
+            <Sidebar
+                navItems={navItems}
+                accentColor={accentColor}
+                role={role}
+                counts={counts}
+                onOpenAssistant={openAssistant}
+                onOpenMessages={openMessages}
+            />
+            <div className="flex-1 flex flex-col min-w-0" style={{ marginLeft: sidebarWidth }}>
+                <TopBar
+                    title={title}
+                    subtitle={subtitle}
+                    role={role}
+                    navItems={navItems}
+                    onOpenAssistant={openAssistant}
+                />
                 <motion.main
-                    initial={{ opacity: 0, y: 24 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="flex-1 p-8 overflow-x-hidden"
-                    style={{ maxWidth: '100%' }}
+                    transition={{ duration: 0.3 }}
+                    className="flex-1 p-6 lg:p-8 overflow-x-hidden max-w-[1440px] w-full mx-auto"
                 >
-                    {children}
+                    {typeof children === 'function'
+                        ? children({ openAssistant, openMessages })
+                        : children}
                 </motion.main>
             </div>
+
+            {role === 'patient' && (
+                <HealthAssistantModal
+                    open={assistantOpen}
+                    onClose={() => setAssistantOpen(false)}
+                    initialMode={assistantMode}
+                    initialPrompt={assistantPrompt}
+                    contextData={assistantContext}
+                />
+            )}
         </div>
     );
 }

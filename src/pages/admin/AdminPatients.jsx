@@ -36,8 +36,8 @@ export default function AdminPatients() {
                 <div className="relative">
                     <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
                     <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search patients..."
-                        className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none w-64"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none w-64"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
                 <motion.button onClick={exportCSV} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
@@ -54,7 +54,7 @@ export default function AdminPatients() {
                 <div className="card-surface overflow-hidden">
                     <table className="w-full">
                         <thead>
-                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                            <tr style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}>
                                 {['Patient', 'Email', 'Blood Group', 'Allergies', 'Actions'].map(h => (
                                     <th key={h} className="text-left px-5 py-4 text-xs font-medium uppercase tracking-wider text-[#64748B]">{h}</th>
                                 ))}
@@ -65,15 +65,15 @@ export default function AdminPatients() {
                                 const name = `${p.userId?.firstName || ''} ${p.userId?.lastName || ''}`;
                                 return (
                                     <motion.tr key={p._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.04 }}
-                                        style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
-                                        className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                        style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}
+                                        className="hover:bg-[rgba(15,23,42,0.04)] transition-colors">
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs"
                                                     style={{ background: 'rgba(0,217,184,0.15)', color: '#00D9B8' }}>
                                                     {name.charAt(0) || 'P'}
                                                 </div>
-                                                <span className="text-sm font-medium text-[#F1F5F9]">{name}</span>
+                                                <span className="text-sm font-medium text-[#0F172A]">{name}</span>
                                             </div>
                                         </td>
                                         <td className="px-5 py-4 text-sm text-[#64748B]">{p.userId?.email}</td>
@@ -106,7 +106,7 @@ export default function AdminPatients() {
                             transition={{ type: 'spring', damping: 25 }}
                             className="glass-elevated h-full w-full max-w-md p-6 overflow-y-auto" onClick={e => e.stopPropagation()}>
                             <div className="flex items-center justify-between mb-5">
-                                <h3 className="text-lg font-bold text-[#F1F5F9]">Patient Record</h3>
+                                <h3 className="text-lg font-bold text-[#0F172A]">Patient Record</h3>
                                 <button onClick={() => setSelected(null)}><X size={18} color="#64748B" /></button>
                             </div>
                             <div className="flex items-center gap-4 p-4 rounded-xl mb-5" style={{ background: 'rgba(0,217,184,0.08)' }}>
@@ -115,29 +115,29 @@ export default function AdminPatients() {
                                     {`${selected.userId?.firstName || ''} ${selected.userId?.lastName || ''}`.charAt(0)}
                                 </div>
                                 <div>
-                                    <div className="text-base font-bold text-[#F1F5F9]">{`${selected.userId?.firstName || ''} ${selected.userId?.lastName || ''}`}</div>
+                                    <div className="text-base font-bold text-[#0F172A]">{`${selected.userId?.firstName || ''} ${selected.userId?.lastName || ''}`}</div>
                                     <div className="text-sm text-[#64748B]">{selected.userId?.email}</div>
                                 </div>
                             </div>
                             <div className="space-y-3">
-                                <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
+                                <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'rgba(15,23,42,0.04)' }}>
                                     <Heart size={14} color="#EF4444" />
                                     <span className="text-xs text-[#64748B]">Blood Group</span>
-                                    <span className="text-xs font-medium text-[#F1F5F9] ml-auto">{selected.bloodGroup || 'N/A'}</span>
+                                    <span className="text-xs font-medium text-[#0F172A] ml-auto">{selected.bloodGroup || 'N/A'}</span>
                                 </div>
-                                <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
+                                <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'rgba(15,23,42,0.04)' }}>
                                     <AlertTriangle size={14} color="#F59E0B" />
                                     <span className="text-xs text-[#64748B]">Allergies</span>
-                                    <span className="text-xs font-medium text-[#F1F5F9] ml-auto">{(selected.allergies || []).join(', ') || 'None'}</span>
+                                    <span className="text-xs font-medium text-[#0F172A] ml-auto">{(selected.allergies || []).join(', ') || 'None'}</span>
                                 </div>
                                 {[
                                     { label: 'Phone', value: selected.phone || 'N/A' },
                                     { label: 'DOB', value: selected.dob || 'N/A' },
                                     { label: 'Address', value: selected.address || 'N/A' },
                                 ].map(item => (
-                                    <div key={item.label} className="flex justify-between p-3 rounded-xl text-sm" style={{ background: 'rgba(255,255,255,0.04)' }}>
+                                    <div key={item.label} className="flex justify-between p-3 rounded-xl text-sm" style={{ background: 'rgba(15,23,42,0.04)' }}>
                                         <span className="text-[#64748B]">{item.label}</span>
-                                        <span className="font-medium text-[#F1F5F9]">{item.value}</span>
+                                        <span className="font-medium text-[#0F172A]">{item.value}</span>
                                     </div>
                                 ))}
                             </div>

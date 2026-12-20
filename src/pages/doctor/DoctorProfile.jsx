@@ -41,7 +41,7 @@ export default function DoctorProfile() {
 
     return (
         <div className="max-w-2xl space-y-6">
-            <h2 className="text-xl font-bold text-[#F1F5F9]">My Profile</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">My Profile</h2>
 
             <div className="card-surface p-6 flex items-center gap-5">
                 <div className="relative">
@@ -51,7 +51,7 @@ export default function DoctorProfile() {
                     </div>
                 </div>
                 <div>
-                    <div className="text-lg font-bold text-[#F1F5F9]">{doctor?.userId?.firstName} {doctor?.userId?.lastName}</div>
+                    <div className="text-lg font-bold text-[#0F172A]">{doctor?.userId?.firstName} {doctor?.userId?.lastName}</div>
                     <div className="text-sm text-[#64748B]">{doctor?.specialization}</div>
                     <div className="flex items-center gap-2 mt-1">
                         <span className="text-xs px-2 py-0.5 rounded-full font-medium" style={{ background: 'rgba(0,217,184,0.15)', color: '#00D9B8' }}>
@@ -62,7 +62,7 @@ export default function DoctorProfile() {
             </div>
 
             <div className="card-surface p-6 space-y-4">
-                <h3 className="text-sm font-semibold text-[#F1F5F9] uppercase tracking-wider">Professional Details</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] uppercase tracking-wider">Professional Details</h3>
                 <div className="grid grid-cols-2 gap-4">
                     {[
                         { label: 'License ID', key: 'licenseId', type: 'text' },
@@ -72,31 +72,31 @@ export default function DoctorProfile() {
                         <div key={f.key}>
                             <label className="text-xs text-[#64748B] mb-1.5 block">{f.label}</label>
                             <input type={f.type} value={doctor?.[f.key] || ''} onChange={e => setDoctor(d => ({ ...d, [f.key]: f.type === 'number' ? parseFloat(e.target.value) : e.target.value }))}
-                                className="w-full px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                                className="w-full px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                                style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                         </div>
                     ))}
                     <div className="col-span-2">
                         <label className="text-xs text-[#64748B] mb-1.5 block">Specialization</label>
                         <select value={doctor?.specialization || ''} onChange={e => setDoctor(d => ({ ...d, specialization: e.target.value }))}
-                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                            style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                             {SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}
                         </select>
                     </div>
                     <div className="col-span-2">
                         <label className="text-xs text-[#64748B] mb-1.5 block">Bio</label>
                         <textarea rows={3} value={doctor?.bio || ''} onChange={e => setDoctor(d => ({ ...d, bio: e.target.value }))}
-                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none resize-none"
-                            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none resize-none"
+                            style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                     </div>
                 </div>
 
                 <div className="flex items-center gap-3 pt-2">
-                    <label className="text-sm text-[#F1F5F9]">Available Today</label>
+                    <label className="text-sm text-[#0F172A]">Available Today</label>
                     <button onClick={() => setDoctor(d => ({ ...d, isAvailableToday: !d.isAvailableToday }))}
                         className="relative w-11 h-6 rounded-full transition-all"
-                        style={{ background: doctor?.isAvailableToday ? '#7C3AED' : 'rgba(255,255,255,0.15)' }}>
+                        style={{ background: doctor?.isAvailableToday ? '#7C3AED' : 'rgba(15,23,42,0.10)' }}>
                         <div className="absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all"
                             style={{ left: doctor?.isAvailableToday ? '1.375rem' : '0.125rem' }} />
                     </button>

@@ -29,17 +29,17 @@ export default function DoctorSchedule() {
     return (
         <div className="space-y-6">
             <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-[#F1F5F9]">Weekly Schedule</h2>
+                <h2 className="text-xl font-bold text-[#0F172A]">Weekly Schedule</h2>
                 <div className="flex items-center gap-3">
                     <button onClick={() => setWeekStart(w => addDays(w, -7))}
-                        className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[rgba(255,255,255,0.08)] transition-all">
+                        className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[rgba(15,23,42,0.04)] transition-all">
                         <ChevronLeft size={16} color="#64748B" />
                     </button>
-                    <span className="text-sm font-medium text-[#F1F5F9]">
+                    <span className="text-sm font-medium text-[#0F172A]">
                         {format(weekStart, 'MMM d')} – {format(addDays(weekStart, 6), 'MMM d, yyyy')}
                     </span>
                     <button onClick={() => setWeekStart(w => addDays(w, 7))}
-                        className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[rgba(255,255,255,0.08)] transition-all">
+                        className="w-9 h-9 rounded-xl flex items-center justify-center hover:bg-[rgba(15,23,42,0.04)] transition-all">
                         <ChevronRight size={16} color="#64748B" />
                     </button>
                 </div>
@@ -54,7 +54,7 @@ export default function DoctorSchedule() {
                                 <th key={format(day, 'yyyy-MM-dd')} className="text-xs font-medium p-4 text-center"
                                     style={{ color: format(day, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? '#7C3AED' : '#64748B' }}>
                                     <div className="text-[10px] uppercase tracking-wider">{format(day, 'EEE')}</div>
-                                    <div className={`text-base font-bold mt-0.5 ${format(day, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? 'text-[#7C3AED]' : 'text-[#F1F5F9]'}`}>
+                                    <div className={`text-base font-bold mt-0.5 ${format(day, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd') ? 'text-[#7C3AED]' : 'text-[#0F172A]'}`}>
                                         {format(day, 'd')}
                                     </div>
                                 </th>
@@ -63,7 +63,7 @@ export default function DoctorSchedule() {
                     </thead>
                     <tbody>
                         {TIME_SLOTS.map(time => (
-                            <tr key={time} style={{ borderTop: '1px solid rgba(255,255,255,0.04)' }}>
+                            <tr key={time} style={{ borderTop: '1px solid rgba(15,23,42,0.04)' }}>
                                 <td className="p-3 text-xs text-[#64748B]">{time}</td>
                                 {weekDays.map(day => {
                                     const appt = getApptForSlot(day, time);
@@ -73,11 +73,11 @@ export default function DoctorSchedule() {
                                                 <button onClick={() => setSelectedAppt(appt)}
                                                     className="w-full px-2 py-1.5 rounded-lg text-left transition-all hover:scale-105"
                                                     style={{ background: 'rgba(124,58,237,0.15)', border: '1px solid rgba(124,58,237,0.3)' }}>
-                                                    <div className="text-xs font-medium text-[#F1F5F9] truncate">{appt.patientId?.userId?.firstName} {appt.patientId?.userId?.lastName}</div>
+                                                    <div className="text-xs font-medium text-[#0F172A] truncate">{appt.patientId?.userId?.firstName} {appt.patientId?.userId?.lastName}</div>
                                                     <div className="mt-0.5"><StatusBadge status={appt.status} size="xs" /></div>
                                                 </button>
                                             ) : (
-                                                <div className="w-full h-8 rounded-lg" style={{ background: 'rgba(255,255,255,0.02)' }} />
+                                                <div className="w-full h-8 rounded-lg" style={{ background: 'rgba(15,23,42,0.04)' }} />
                                             )}
                                         </td>
                                     );
@@ -94,7 +94,7 @@ export default function DoctorSchedule() {
                     onClick={() => setSelectedAppt(null)}>
                     <motion.div initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
                         className="glass-elevated rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-base font-bold text-[#F1F5F9] mb-4">Appointment Details</h3>
+                        <h3 className="text-base font-bold text-[#0F172A] mb-4">Appointment Details</h3>
                         <div className="space-y-3 text-sm">
                             {[
                                 { label: 'Patient', value: `${selectedAppt.patientId?.userId?.firstName} ${selectedAppt.patientId?.userId?.lastName}` },
@@ -104,7 +104,7 @@ export default function DoctorSchedule() {
                             ].map(item => (
                                 <div key={item.label} className="flex justify-between">
                                     <span className="text-[#64748B]">{item.label}</span>
-                                    <span className="font-medium text-[#F1F5F9]">{item.value}</span>
+                                    <span className="font-medium text-[#0F172A]">{item.value}</span>
                                 </div>
                             ))}
                             <div className="pt-2 flex justify-between items-center">
@@ -113,7 +113,7 @@ export default function DoctorSchedule() {
                             </div>
                         </div>
                         <button onClick={() => setSelectedAppt(null)} className="w-full mt-5 py-2.5 rounded-xl text-sm font-medium"
-                            style={{ background: 'rgba(255,255,255,0.08)', color: '#F1F5F9' }}>Close</button>
+                            style={{ background: 'rgba(15,23,42,0.04)', color: '#0F172A' }}>Close</button>
                     </motion.div>
                 </motion.div>
             )}

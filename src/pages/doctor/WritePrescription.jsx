@@ -105,7 +105,7 @@ export default function WritePrescription() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Form */}
             <div className="space-y-5">
-                <h2 className="text-xl font-bold text-[#F1F5F9]">Write Prescription</h2>
+                <h2 className="text-xl font-bold text-[#0F172A]">Write Prescription</h2>
 
                 {/* Patient selector */}
                 <div>
@@ -113,15 +113,15 @@ export default function WritePrescription() {
                     <div className="relative">
                         <input value={patientSearch} onChange={e => { setPatientSearch(e.target.value); setSelectedPatient(null); }}
                             placeholder="Search patient by name..."
-                            className="w-full px-4 py-3 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                            className="w-full px-4 py-3 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none"
+                            style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                         {patientSearch && !selectedPatient && (
                             <div className="absolute top-full mt-1 w-full rounded-xl overflow-hidden z-10"
-                                style={{ background: '#151D2E', border: '1px solid rgba(255,255,255,0.1)' }}>
+                                style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.10)' }}>
                                 {appointments.filter(a => a.patient_name?.toLowerCase().includes(patientSearch.toLowerCase()))
                                     .map(a => (
                                         <button key={a.patient_email} onClick={() => { setSelectedPatient(a); setPatientSearch(a.patient_name); }}
-                                            className="w-full px-4 py-3 text-left text-sm text-[#F1F5F9] hover:bg-[rgba(255,255,255,0.06)]">
+                                            className="w-full px-4 py-3 text-left text-sm text-[#0F172A] hover:bg-[rgba(15,23,42,0.04)]">
                                             {a.patient_name} <span className="text-[#64748B] text-xs">({a.patient_email})</span>
                                         </button>
                                     ))}
@@ -134,8 +134,8 @@ export default function WritePrescription() {
                 <div>
                     <label className="text-xs text-[#64748B] uppercase tracking-wider mb-1.5 block">Linked Appointment</label>
                     <select value={selectedAppt} onChange={e => setSelectedAppt(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                        className="w-full px-4 py-3 rounded-xl text-sm text-[#0F172A] outline-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                         <option value="">Select appointment</option>
                         {filteredAppts.map(a => (
                             <option key={a.id} value={a.id}>{a.patient_name} — {a.date} at {a.start_time}</option>
@@ -148,8 +148,8 @@ export default function WritePrescription() {
                     <label className="text-xs text-[#64748B] uppercase tracking-wider mb-1.5 block">Diagnosis Summary</label>
                     <textarea value={diagnosis} onChange={e => setDiagnosis(e.target.value)} rows={2}
                         placeholder="Brief diagnosis summary..."
-                        className="w-full px-4 py-3 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none resize-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="w-full px-4 py-3 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none resize-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
 
                 {/* Medications */}
@@ -163,31 +163,31 @@ export default function WritePrescription() {
                     </div>
                     <div className="space-y-3">
                         {medications.map((med, i) => (
-                            <div key={i} className="p-4 rounded-xl space-y-3" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                            <div key={i} className="p-4 rounded-xl space-y-3" style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }}>
                                 <div className="flex justify-between">
                                     <span className="text-xs text-[#64748B]">Medication {i + 1}</span>
                                     {i > 0 && <button onClick={() => removeMed(i)}><Trash2 size={13} color="#EF4444" /></button>}
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
                                     <input value={med.drug_name} onChange={e => updateMed(i, 'drug_name', e.target.value)} placeholder="Drug name"
-                                        className="col-span-2 px-3 py-2 rounded-lg text-xs text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }} />
+                                        className="col-span-2 px-3 py-2 rounded-lg text-xs text-[#0F172A] placeholder-[#64748B] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }} />
                                     <input value={med.dosage} onChange={e => updateMed(i, 'dosage', e.target.value)} placeholder="Dosage (e.g., 500mg)"
-                                        className="px-3 py-2 rounded-lg text-xs text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }} />
+                                        className="px-3 py-2 rounded-lg text-xs text-[#0F172A] placeholder-[#64748B] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }} />
                                     <select value={med.frequency} onChange={e => updateMed(i, 'frequency', e.target.value)}
-                                        className="px-3 py-2 rounded-lg text-xs text-[#F1F5F9] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                                        className="px-3 py-2 rounded-lg text-xs text-[#0F172A] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }}>
                                         {FREQ_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
                                     </select>
                                     <select value={med.duration} onChange={e => updateMed(i, 'duration', e.target.value)}
-                                        className="px-3 py-2 rounded-lg text-xs text-[#F1F5F9] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }}>
+                                        className="px-3 py-2 rounded-lg text-xs text-[#0F172A] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }}>
                                         {DURATION_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
                                     </select>
                                     <input value={med.notes} onChange={e => updateMed(i, 'notes', e.target.value)} placeholder="Additional notes"
-                                        className="px-3 py-2 rounded-lg text-xs text-[#F1F5F9] placeholder-[#64748B] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.08)' }} />
+                                        className="px-3 py-2 rounded-lg text-xs text-[#0F172A] placeholder-[#64748B] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.04)' }} />
                                 </div>
                             </div>
                         ))}
@@ -199,8 +199,8 @@ export default function WritePrescription() {
                     <label className="text-xs text-[#64748B] uppercase tracking-wider mb-1.5 block">Additional Instructions</label>
                     <textarea value={instructions} onChange={e => setInstructions(e.target.value)} rows={2}
                         placeholder="Patient instructions, lifestyle advice..."
-                        className="w-full px-4 py-3 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none resize-none"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="w-full px-4 py-3 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none resize-none"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
 
                 <div className="flex gap-3">
@@ -221,7 +221,7 @@ export default function WritePrescription() {
 
             {/* Live Preview */}
             <div className="card-surface p-6 h-fit sticky top-8">
-                <h3 className="text-sm font-semibold text-[#F1F5F9] mb-4 flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-[#0F172A] mb-4 flex items-center gap-2">
                     <FileText size={15} color="#7C3AED" /> Live Preview
                 </h3>
                 <div className="rounded-xl p-6 text-sm" style={{ background: '#fff', color: '#1a1a1a', fontFamily: 'monospace' }}>

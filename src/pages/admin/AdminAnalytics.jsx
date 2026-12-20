@@ -6,7 +6,7 @@ import { Star } from 'lucide-react';
 
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload?.length) return (
-        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#151D2E', border: '1px solid rgba(255,255,255,0.1)', color: '#F1F5F9' }}>
+        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.10)', color: '#0F172A' }}>
             <div className="font-medium mb-1">{label}</div>
             {payload.map((p, i) => <div key={i} style={{ color: p.color }}>{p.name}: {p.value}</div>)}
         </div>
@@ -73,11 +73,11 @@ export default function AdminAnalytics() {
 
     return (
         <div className="space-y-8">
-            <h2 className="text-xl font-bold text-[#F1F5F9]">Analytics Dashboard</h2>
+            <h2 className="text-xl font-bold text-[#0F172A]">Analytics Dashboard</h2>
 
             {/* Heatmap */}
             <div className="card-surface p-6">
-                <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Appointment Heatmap (Hour × Day)</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Appointment Heatmap (Hour × Day)</h3>
                 <div className="overflow-x-auto">
                     <table className="min-w-full">
                         <thead>
@@ -113,25 +113,25 @@ export default function AdminAnalytics() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Doctor Performance */}
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Doctor Performance</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Doctor Performance</h3>
                     <div className="space-y-3">
                         {doctorPerf.length === 0 ? (
                             <div className="text-sm text-[#64748B] text-center py-8">No doctor data available</div>
                         ) : (
                             doctorPerf.map((doc, i) => (
                                 <motion.div key={doc.name} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.08 }}
-                                    className="flex items-center gap-4 p-3 rounded-xl" style={{ background: 'rgba(255,255,255,0.04)' }}>
+                                    className="flex items-center gap-4 p-3 rounded-xl" style={{ background: 'rgba(15,23,42,0.04)' }}>
                                     <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm flex-shrink-0"
                                         style={{ background: 'rgba(0,217,184,0.15)', color: '#00D9B8' }}>
                                         {doc.name.charAt(0)}
                                     </div>
                                     <div className="flex-1">
-                                        <div className="text-sm font-medium text-[#F1F5F9]">{doc.name}</div>
+                                        <div className="text-sm font-medium text-[#0F172A]">{doc.name}</div>
                                         <div className="text-xs text-[#64748B]">{doc.consultations} consult · {doc.prescriptions} Rx</div>
                                     </div>
                                     <div className="flex items-center gap-1">
                                         <Star size={12} fill="#F59E0B" color="#F59E0B" />
-                                        <span className="text-sm font-medium text-[#F1F5F9]">{doc.rating}</span>
+                                        <span className="text-sm font-medium text-[#0F172A]">{doc.rating}</span>
                                     </div>
                                 </motion.div>
                             ))
@@ -141,10 +141,10 @@ export default function AdminAnalytics() {
 
                 {/* Age Distribution */}
                 <div className="card-surface p-6">
-                    <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Patient Age Distribution</h3>
+                    <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Patient Age Distribution</h3>
                     <ResponsiveContainer width="100%" height={220}>
                         <BarChart data={ageData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                            <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.04)" />
                             <XAxis dataKey="group" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} />
                             <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false} />
                             <Tooltip content={CustomTooltip} />
@@ -158,10 +158,10 @@ export default function AdminAnalytics() {
 
             {/* Revenue Chart */}
             <div className="card-surface p-6">
-                <h3 className="text-sm font-semibold text-[#F1F5F9] mb-5">Monthly Revenue (₹)</h3>
+                <h3 className="text-sm font-semibold text-[#0F172A] mb-5">Monthly Revenue (₹)</h3>
                 <ResponsiveContainer width="100%" height={220}>
                     <BarChart data={revenueData}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.04)" />
                         <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} />
                         <YAxis tick={{ fontSize: 11, fill: '#64748B' }} tickLine={false} axisLine={false}
                             tickFormatter={v => `₹${(v / 1000).toFixed(0)}k`} />

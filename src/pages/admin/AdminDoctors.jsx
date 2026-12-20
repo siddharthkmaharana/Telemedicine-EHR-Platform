@@ -65,8 +65,8 @@ export default function AdminDoctors() {
                 <div className="relative">
                     <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
                     <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search doctors..."
-                        className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#F1F5F9] placeholder-[#64748B] outline-none w-64"
-                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                        className="pl-9 pr-4 py-2.5 rounded-xl text-sm text-[#0F172A] placeholder-[#64748B] outline-none w-64"
+                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                 </div>
                 <motion.button onClick={() => setShowAdd(true)} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold"
@@ -83,7 +83,7 @@ export default function AdminDoctors() {
                 <div className="card-surface overflow-hidden">
                     <table className="w-full">
                         <thead>
-                            <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                            <tr style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}>
                                 {['Doctor', 'Specialization', 'License', 'Rating', 'Status', 'Actions'].map(h => (
                                     <th key={h} className="text-left px-5 py-4 text-xs font-medium uppercase tracking-wider text-[#64748B]">{h}</th>
                                 ))}
@@ -94,15 +94,15 @@ export default function AdminDoctors() {
                                 const name = `${doc.userId?.firstName || ''} ${doc.userId?.lastName || ''}`;
                                 return (
                                     <motion.tr key={doc._id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.04 }}
-                                        style={{ borderBottom: '1px solid rgba(255,255,255,0.04)' }}
-                                        className="hover:bg-[rgba(255,255,255,0.02)] transition-colors">
+                                        style={{ borderBottom: '1px solid rgba(15,23,42,0.04)' }}
+                                        className="hover:bg-[rgba(15,23,42,0.04)] transition-colors">
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-3">
                                                 <div className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-sm"
                                                     style={{ background: 'rgba(0,217,184,0.15)', color: '#00D9B8' }}>
                                                     {name.charAt(0) || 'D'}
                                                 </div>
-                                                <span className="text-sm font-medium text-[#F1F5F9]">{name}</span>
+                                                <span className="text-sm font-medium text-[#0F172A]">{name}</span>
                                             </div>
                                         </td>
                                         <td className="px-5 py-4 text-sm text-[#64748B]">{doc.specialization}</td>
@@ -110,7 +110,7 @@ export default function AdminDoctors() {
                                         <td className="px-5 py-4">
                                             <div className="flex items-center gap-1">
                                                 <Star size={13} fill="#F59E0B" color="#F59E0B" />
-                                                <span className="text-sm text-[#F1F5F9]">{doc.rating || 4.5}</span>
+                                                <span className="text-sm text-[#0F172A]">{doc.rating || 4.5}</span>
                                             </div>
                                         </td>
                                         <td className="px-5 py-4">
@@ -145,7 +145,7 @@ export default function AdminDoctors() {
                             transition={{ type: 'spring', damping: 25 }}
                             className="glass-elevated h-full w-full max-w-md p-6 overflow-y-auto" onClick={e => e.stopPropagation()}>
                             <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-lg font-bold text-[#F1F5F9]">Add Doctor</h3>
+                                <h3 className="text-lg font-bold text-[#0F172A]">Add Doctor</h3>
                                 <button onClick={() => setShowAdd(false)}><X size={18} color="#64748B" /></button>
                             </div>
                             <div className="space-y-4">
@@ -161,15 +161,15 @@ export default function AdminDoctors() {
                                     <div key={f.key}>
                                         <label className="text-xs text-[#64748B] mb-1.5 block">{f.label}</label>
                                         <input type={f.type} value={newDoc[f.key]} onChange={e => setNewDoc(d => ({ ...d, [f.key]: f.type === 'number' ? parseFloat(e.target.value) : e.target.value }))}
-                                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                                            style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }} />
+                                            className="w-full px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                                            style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }} />
                                     </div>
                                 ))}
                                 <div>
                                     <label className="text-xs text-[#64748B] mb-1.5 block">Specialization</label>
                                     <select value={newDoc.specialization} onChange={e => setNewDoc(d => ({ ...d, specialization: e.target.value }))}
-                                        className="w-full px-3 py-2.5 rounded-xl text-sm text-[#F1F5F9] outline-none"
-                                        style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                                        className="w-full px-3 py-2.5 rounded-xl text-sm text-[#0F172A] outline-none"
+                                        style={{ background: 'rgba(15,23,42,0.04)', border: '1px solid rgba(15,23,42,0.10)' }}>
                                         {SPECIALIZATIONS.map(s => <option key={s} value={s}>{s}</option>)}
                                     </select>
                                 </div>
@@ -189,7 +189,7 @@ export default function AdminDoctors() {
                 <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4" onClick={() => setConfirmDeactivate(null)}>
                     <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
                         className="glass-elevated rounded-2xl p-6 w-full max-w-sm" onClick={e => e.stopPropagation()}>
-                        <h3 className="text-base font-bold text-[#F1F5F9] mb-2">
+                        <h3 className="text-base font-bold text-[#0F172A] mb-2">
                             {confirmDeactivate.is_active !== false ? 'Deactivate' : 'Activate'} Doctor
                         </h3>
                         <p className="text-sm text-[#64748B] mb-6">
@@ -199,7 +199,7 @@ export default function AdminDoctors() {
                         </p>
                         <div className="flex gap-3">
                             <button onClick={() => setConfirmDeactivate(null)} className="flex-1 py-2.5 rounded-xl text-sm font-medium"
-                                style={{ background: 'rgba(255,255,255,0.08)', color: '#F1F5F9' }}>Cancel</button>
+                                style={{ background: 'rgba(15,23,42,0.04)', color: '#0F172A' }}>Cancel</button>
                             <button onClick={() => toggleStatus(confirmDeactivate)} className="flex-1 py-2.5 rounded-xl text-sm font-semibold"
                                 style={{ background: confirmDeactivate.is_active !== false ? '#EF4444' : '#00D9B8', color: confirmDeactivate.is_active !== false ? '#fff' : '#070B14' }}>
                                 Confirm

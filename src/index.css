@@ -6,38 +6,39 @@
 
 @layer base {
     :root {
-        --background: 222 47% 5%;
-        --foreground: 210 40% 95%;
-        --card: 222 47% 8%;
-        --card-foreground: 210 40% 95%;
-        --popover: 222 47% 9%;
-        --popover-foreground: 210 40% 95%;
-        --primary: 172 100% 43%;
-        --primary-foreground: 222 47% 5%;
-        --secondary: 222 47% 12%;
-        --secondary-foreground: 210 40% 95%;
-        --muted: 222 47% 12%;
-        --muted-foreground: 215 20% 45%;
-        --accent: 263 70% 50%;
-        --accent-foreground: 210 40% 95%;
+        --background: 216 33% 97%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 214 32% 94%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 214 32% 94%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 217 91% 96%;
+        --accent-foreground: 217 91% 45%;
         --destructive: 0 84% 60%;
-        --destructive-foreground: 210 40% 95%;
-        --border: 222 47% 15%;
-        --input: 222 47% 12%;
-        --ring: 172 100% 43%;
-        --radius: 0.75rem;
+        --destructive-foreground: 0 0% 100%;
+        --border: 214 32% 90%;
+        --input: 214 32% 91%;
+        --ring: 217 91% 60%;
+        --radius: 1rem;
 
-        /* Custom tokens */
-        --bg-base: #070B14;
-        --bg-surface: #0E1525;
-        --bg-elevated: #151D2E;
-        --accent-teal: #00D9B8;
-        --accent-violet: #7C3AED;
+        /* Modern clinical light tokens */
+        --bg-base: #F3F6FA;
+        --bg-surface: #FFFFFF;
+        --bg-elevated: #F8FAFC;
+        --accent-blue: #2F7CF6;
+        --accent-teal: #0EA5A0;
+        --accent-violet: #6366F1;
         --accent-amber: #F59E0B;
         --accent-red: #EF4444;
-        --text-primary: #F1F5F9;
+        --text-primary: #0F172A;
         --text-secondary: #64748B;
-        --border-subtle: rgba(255, 255, 255, 0.07);
+        --border-subtle: rgba(15, 23, 42, 0.08);
     }
 }
 
@@ -47,7 +48,7 @@
     }
 
     body {
-        @apply bg-[#070B14] text-[#F1F5F9] font-inter antialiased;
+        @apply bg-[#F3F6FA] text-[#0F172A] font-inter antialiased;
         font-feature-settings: "cv11", "ss01";
     }
 
@@ -57,85 +58,95 @@
     }
 
     ::-webkit-scrollbar-track {
-        background: #0E1525;
+        background: #F1F5F9;
     }
 
     ::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.12);
-        border-radius: 3px;
+        background: rgba(15, 23, 42, 0.14);
+        border-radius: 9999px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(15, 23, 42, 0.24);
     }
 }
 
 @layer utilities {
     .glass {
         backdrop-filter: blur(20px) saturate(180%);
-        background: rgba(14, 21, 37, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(248, 250, 252, 0.88);
+        border: 1px solid rgba(15, 23, 42, 0.07);
     }
 
     .glass-elevated {
         backdrop-filter: blur(24px) saturate(180%);
-        background: rgba(21, 29, 46, 0.85);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.1);
     }
 
     .shimmer {
         background: linear-gradient(90deg,
-                rgba(255, 255, 255, 0.03) 0%,
-                rgba(255, 255, 255, 0.08) 50%,
-                rgba(255, 255, 255, 0.03) 100%);
+                rgba(15, 23, 42, 0.03) 0%,
+                rgba(15, 23, 42, 0.08) 50%,
+                rgba(15, 23, 42, 0.03) 100%);
         background-size: 200% 100%;
         animation: shimmer 1.8s infinite;
     }
 
     .text-gradient-teal {
-        background: linear-gradient(135deg, #00D9B8, #00A89A);
+        background: linear-gradient(135deg, #2563EB, #0EA5A0);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
 
     .text-gradient-violet {
-        background: linear-gradient(135deg, #7C3AED, #A855F7);
+        background: linear-gradient(135deg, #3B82F6, #6366F1);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
     }
 
     .glow-teal {
-        box-shadow: 0 0 20px rgba(0, 217, 184, 0.25), 0 0 40px rgba(0, 217, 184, 0.1);
+        box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.25);
     }
 
     .glow-violet {
-        box-shadow: 0 0 20px rgba(124, 58, 237, 0.25), 0 0 40px rgba(124, 58, 237, 0.1);
+        box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.22);
     }
 
     .glow-amber {
-        box-shadow: 0 0 20px rgba(245, 158, 11, 0.25), 0 0 40px rgba(245, 158, 11, 0.1);
+        box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.22);
     }
 
     .card-surface {
-        background: #0E1525;
-        border: 1px solid rgba(255, 255, 255, 0.07);
-        border-radius: 16px;
+        background: #FFFFFF;
+        border: 1px solid rgba(15, 23, 42, 0.07);
+        border-radius: 22px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+    }
+
+    .card-clinical-blue {
+        background: linear-gradient(145deg, #4389F8 0%, #2B70ED 55%, #2463E5 100%);
+        border-radius: 24px;
+        box-shadow: 0 14px 32px -10px rgba(37, 99, 235, 0.38);
     }
 
     .sidebar-item {
-        @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
-        color: var(--text-secondary);
+        @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
+        color: #64748B;
     }
 
     .sidebar-item:hover {
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.75);
+        color: #0F172A;
     }
 
     .sidebar-item.active {
-        color: var(--text-primary);
+        background: #FFFFFF;
+        color: #0F172A;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
     }
 }
 
