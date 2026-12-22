@@ -39,6 +39,7 @@ export default function RoleSelect() {
 
             const normalizedUser = {
                 ...user,
+                token,
                 isDemo,
                 loginTime: new Date().toISOString(),
             };

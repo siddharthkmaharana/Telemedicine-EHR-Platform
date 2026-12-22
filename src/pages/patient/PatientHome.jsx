@@ -279,8 +279,8 @@ export default function PatientHome() {
     const vitalCards = [
         {
             label: 'BP',
-            value: patient?.last_vitals_bp || '120/80',
-            title: 'Blood Pressure · 120/80 mmHg',
+            value: patient?.vitals?.bp || patient?.last_vitals_bp || '120/80',
+            title: `Blood Pressure · ${patient?.vitals?.bp || patient?.last_vitals_bp || '120/80'} mmHg`,
             subtitle: 'Optimal range: under 120/80 mmHg',
             detail: 'Steady since last clinic checkup',
             badge: 'In target',
@@ -289,8 +289,8 @@ export default function PatientHome() {
         },
         {
             label: 'Pulse',
-            value: patient?.last_vitals_pulse || '72 bpm',
-            title: 'Resting Pulse · 72 bpm',
+            value: patient?.vitals?.pulse || patient?.last_vitals_pulse || '72 bpm',
+            title: `Resting Pulse · ${patient?.vitals?.pulse || patient?.last_vitals_pulse || '72 bpm'}`,
             subtitle: 'Normal adult range: 60–100 bpm',
             detail: 'Regular sinus rhythm recorded',
             badge: 'Normal',
@@ -299,8 +299,8 @@ export default function PatientHome() {
         },
         {
             label: 'Temp',
-            value: patient?.last_vitals_temp || '98.6°F',
-            title: 'Body Temperature · 98.6°F',
+            value: patient?.vitals?.temp || patient?.last_vitals_temp || '98.6°F',
+            title: `Body Temperature · ${patient?.vitals?.temp || patient?.last_vitals_temp || '98.6°F'}`,
             subtitle: 'Normal range: 97.8°F – 99.1°F',
             detail: 'No fever or acute sign noted',
             badge: 'Normal',
@@ -309,8 +309,8 @@ export default function PatientHome() {
         },
         {
             label: 'Weight',
-            value: patient?.last_vitals_weight || '70 kg',
-            title: 'Body Weight · 70 kg',
+            value: patient?.vitals?.weight || patient?.last_vitals_weight || '70 kg',
+            title: `Body Weight · ${patient?.vitals?.weight || patient?.last_vitals_weight || '70 kg'}`,
             subtitle: 'Stable over last 30 days',
             detail: 'Click Log Reading to update',
             badge: 'Logged',
