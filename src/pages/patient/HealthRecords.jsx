@@ -20,8 +20,8 @@ export default function HealthRecords() {
         <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Clinical Record</h1>
-                    <p className="text-sm text-slate-500 mt-0.5">AES-256 encrypted visit summaries, labs, and diagnostic reports</p>
+                    <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Clinical Record</h1>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">AES-256 encrypted visit summaries, labs, and diagnostic reports</p>
                 </div>
                 <motion.button
                     whileHover={{ scale: 1.02 }}
@@ -60,13 +60,13 @@ export default function HealthRecords() {
                                 </div>
                                 <div className="flex-1">
                                     <div className="flex items-center gap-2 mb-1">
-                                        <span className="text-sm font-semibold text-slate-900">{record.diagnosis || 'General Checkup'}</span>
-                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
+                                        <span className="text-sm font-semibold text-slate-900 dark:text-white">{record.diagnosis || 'General Checkup'}</span>
+                                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-[#1F3526] text-emerald-700 dark:text-[#74D680]">
                                             <Lock size={10} /> PHI Encrypted
                                         </span>
                                     </div>
-                                    <div className="text-xs text-slate-500">{record.doctor_name} · {record.doctor_specialization}</div>
-                                    <div className="text-xs text-slate-400 mt-0.5">{record.visit_date}</div>
+                                    <div className="text-xs text-slate-500 dark:text-slate-400">{record.doctor_name} · {record.doctor_specialization}</div>
+                                    <div className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">{record.visit_date}</div>
                                 </div>
                                 <ChevronRight size={16} className="text-slate-400" />
                             </motion.button>
@@ -82,34 +82,34 @@ export default function HealthRecords() {
                                 className="card-surface p-6 h-fit"
                             >
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-base font-bold text-slate-900">Record Details</h3>
-                                    <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-700">
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Record Details</h3>
+                                    <button onClick={() => setSelected(null)} className="text-slate-400 hover:text-slate-700 dark:hover:text-white">
                                         <X size={16} />
                                     </button>
                                 </div>
                                 <div className="space-y-4 text-sm">
                                     <div>
                                         <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Chief Complaint</div>
-                                        <div className="text-slate-800">{selected.chief_complaint || 'General consultation'}</div>
+                                        <div className="text-slate-800 dark:text-slate-200">{selected.chief_complaint || 'General consultation'}</div>
                                     </div>
                                     <div>
                                         <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Diagnosis</div>
-                                        <div className="text-slate-800">{selected.diagnosis || 'See notes'}</div>
+                                        <div className="text-slate-800 dark:text-slate-200">{selected.diagnosis || 'See notes'}</div>
                                     </div>
                                     {selected.treatment_plan && (
                                         <div>
                                             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Treatment Plan</div>
-                                            <div className="text-slate-800">{selected.treatment_plan}</div>
+                                            <div className="text-slate-800 dark:text-slate-200">{selected.treatment_plan}</div>
                                         </div>
                                     )}
                                     {selected.notes && (
                                         <div>
                                             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Doctor Notes</div>
-                                            <div className="text-slate-800">{selected.notes}</div>
+                                            <div className="text-slate-800 dark:text-slate-200">{selected.notes}</div>
                                         </div>
                                     )}
-                                    <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                                        <div className="flex items-center gap-2 text-xs font-medium text-emerald-700">
+                                    <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-[#1F3526] border border-emerald-100 dark:border-emerald-500/20">
+                                        <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-[#74D680]">
                                             <Lock size={12} />
                                             This record is AES-256 encrypted and HIPAA compliant
                                         </div>

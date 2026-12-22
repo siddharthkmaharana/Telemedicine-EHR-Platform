@@ -39,6 +39,38 @@
         --text-primary: #0F172A;
         --text-secondary: #64748B;
         --border-subtle: rgba(15, 23, 42, 0.08);
+        --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+    }
+
+    .dark {
+        --background: 225 10% 11%;
+        --foreground: 210 20% 96%;
+        --card: 225 10% 15%;
+        --card-foreground: 210 20% 96%;
+        --popover: 225 10% 16%;
+        --popover-foreground: 210 20% 96%;
+        --primary: 217 91% 60%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 225 9% 19%;
+        --secondary-foreground: 210 20% 94%;
+        --muted: 225 9% 19%;
+        --muted-foreground: 215 14% 62%;
+        --accent: 225 12% 21%;
+        --accent-foreground: 217 91% 70%;
+        --destructive: 0 72% 56%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 225 9% 21%;
+        --input: 225 9% 19%;
+        --ring: 217 91% 60%;
+
+        /* Charcoal-graphite dark clinical tokens */
+        --bg-base: #18191D;
+        --bg-surface: #222429;
+        --bg-elevated: #2A2C32;
+        --text-primary: #F3F4F6;
+        --text-secondary: #9CA3AF;
+        --border-subtle: rgba(255, 255, 255, 0.08);
+        --card-shadow: 0 8px 28px -12px rgba(0, 0, 0, 0.45);
     }
 }
 
@@ -48,7 +80,9 @@
     }
 
     body {
-        @apply bg-[#F3F6FA] text-[#0F172A] font-inter antialiased;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        @apply font-inter antialiased transition-colors duration-200;
         font-feature-settings: "cv11", "ss01";
     }
 
@@ -58,7 +92,7 @@
     }
 
     ::-webkit-scrollbar-track {
-        background: #F1F5F9;
+        background: transparent;
     }
 
     ::-webkit-scrollbar-thumb {
@@ -66,8 +100,16 @@
         border-radius: 9999px;
     }
 
+    .dark ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.16);
+    }
+
     ::-webkit-scrollbar-thumb:hover {
         background: rgba(15, 23, 42, 0.24);
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.26);
     }
 }
 
@@ -78,11 +120,22 @@
         border: 1px solid rgba(15, 23, 42, 0.07);
     }
 
+    .dark .glass {
+        background: rgba(27, 28, 32, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
     .glass-elevated {
         backdrop-filter: blur(24px) saturate(180%);
         background: rgba(255, 255, 255, 0.96);
         border: 1px solid rgba(15, 23, 42, 0.08);
         box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .dark .glass-elevated {
+        background: rgba(34, 36, 41, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
     }
 
     .shimmer {
@@ -92,6 +145,14 @@
                 rgba(15, 23, 42, 0.03) 100%);
         background-size: 200% 100%;
         animation: shimmer 1.8s infinite;
+    }
+
+    .dark .shimmer {
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0.03) 0%,
+                rgba(255, 255, 255, 0.08) 50%,
+                rgba(255, 255, 255, 0.03) 100%);
+        background-size: 200% 100%;
     }
 
     .text-gradient-teal {
@@ -121,10 +182,10 @@
     }
 
     .card-surface {
-        background: #FFFFFF;
-        border: 1px solid rgba(15, 23, 42, 0.07);
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
         border-radius: 22px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -12px rgba(15, 23, 42, 0.06);
+        box-shadow: var(--card-shadow);
     }
 
     .card-clinical-blue {
@@ -135,7 +196,7 @@
 
     .sidebar-item {
         @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
-        color: #64748B;
+        color: var(--text-secondary);
     }
 
     .sidebar-item:hover {
@@ -143,11 +204,31 @@
         color: #0F172A;
     }
 
+    .dark .sidebar-item:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #F3F4F6;
+    }
+
     .sidebar-item.active {
         background: #FFFFFF;
         color: #0F172A;
         box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
     }
+
+    .dark .sidebar-item.active {
+        background: #2A2C32;
+        color: #F3F4F6;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+}
+
+/* Ensure Doctor/Admin pages with #0F172A text remain readable in dark mode */
+.dark .text-\[\#0F172A\] {
+    color: #F3F4F6;
+}
+
+.dark .text-\[\#64748B\] {
+    color: #9CA3AF;
 }
 
 @keyframes shimmer {

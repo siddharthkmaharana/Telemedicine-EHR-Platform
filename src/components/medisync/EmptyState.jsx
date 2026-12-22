@@ -19,8 +19,8 @@ export default function EmptyState({ icon: Icon, title, message, action, actionL
             <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4" style={{ background: c.bg }}>
                 {Icon && <Icon size={24} style={{ color: c.text }} />}
             </div>
-            <h3 className="text-base font-semibold text-slate-900 mb-1.5">{title}</h3>
-            <p className="text-sm text-slate-500 max-w-xs leading-relaxed mb-5">{message}</p>
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-1.5">{title}</h3>
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed mb-5">{message}</p>
             {action && actionLabel && (
                 <button
                     onClick={action}

@@ -10,9 +10,14 @@ const COLORS = ['#00D9B8', '#7C3AED', '#F59E0B', '#EF4444', '#818CF8'];
 
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload?.length) return (
-        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.10)', color: '#0F172A' }}>
-            <div className="font-medium mb-1">{label}</div>
-            {payload.map((p, i) => <div key={i} style={{ color: p.color }}>{p.name}: {p.value}</div>)}
+        <div className="rounded-2xl bg-white dark:bg-[#2A2C32] border border-slate-200/90 dark:border-white/10 px-4 py-3 text-xs shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] text-slate-900 dark:text-white">
+            <div className="font-bold text-slate-900 dark:text-white mb-1">{label || payload[0]?.name}</div>
+            {payload.map((p, i) => (
+                <div key={i} className="flex items-center justify-between gap-3 text-slate-600 dark:text-slate-300">
+                    <span>{p.name}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">{p.value}</span>
+                </div>
+            ))}
         </div>
     );
     return null;

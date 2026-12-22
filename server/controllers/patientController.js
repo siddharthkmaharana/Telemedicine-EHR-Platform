@@ -31,16 +31,16 @@ exports.getPatientProfile = async (req, res) => {
       return res.status(403).json({ success: false, message: "Unauthorized access" });
     }
 
-    const patient = await Patient.findById(id);
+    const patient = await Patient.findOne({ $or: [{ _id: id }, { userId: id }] })
+      .populate('userId', 'firstName lastName email');
     if (!patient) return res.status(404).json({ success: false, message: "Patient not found" });
 
     await AuditLog.create({
       userId: req.user.userId,
-      ipAddress: req.ip,
-      method: 'GET',
-      endpoint: `/api/patients/${id}`,
-      resourceId: id,
-      action: 'READ_PATIENT_PROFILE'
+      ipAddress: req.ip || '127.0.0.1',
+      action: 'READ_PATIENT_PROFILE',
+      resourcePath: `/api/patients/${id}`,
+      details: `Viewed patient profile ${id}`
     });
 
     res.json({ success: true, data: patient });
@@ -57,15 +57,18 @@ exports.updatePatientProfile = async (req, res) => {
       return res.status(403).json({ success: false, message: "Unauthorized access" });
     }
 
-    const patient = await Patient.findByIdAndUpdate(id, req.body, { new: true });
+    const patient = await Patient.findOneAndUpdate(
+      { $or: [{ _id: id }, { userId: id }] },
+      req.body,
+      { new: true }
+    ).populate('userId', 'firstName lastName email');
 
     await AuditLog.create({
       userId: req.user.userId,
-      ipAddress: req.ip,
-      method: 'PUT',
-      endpoint: `/api/patients/${id}`,
-      resourceId: id,
-      action: 'UPDATE_PATIENT_PROFILE'
+      ipAddress: req.ip || '127.0.0.1',
+      action: 'UPDATE_PATIENT_PROFILE',
+      resourcePath: `/api/patients/${id}`,
+      details: `Updated patient profile ${id}`
     });
 
     res.json({ success: true, data: patient });

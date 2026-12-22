@@ -3,6 +3,7 @@ import { Calendar, Users, FileText, Clock, CheckCircle, XCircle } from 'lucide-r
 import StatCard from '@/components/medisync/StatCard';
 import StatusBadge from '@/components/medisync/StatusBadge';
 import EmptyState from '@/components/medisync/EmptyState';
+import HoverPopover from '@/components/medisync/HoverPopover';
 import apiClient from '@/lib/api';
 
 const HOURS = Array.from({ length: 10 }, (_, i) => `${(9 + i).toString().padStart(2, '0')}:00`);
@@ -11,6 +12,7 @@ export default function DoctorHome() {
     const [appointments, setAppointments] = useState([]);
     const [prescriptions, setPrescriptions] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [hoveredSlot, setHoveredSlot] = useState(null);
     const user = JSON.parse(localStorage.getItem('medisync_user') || '{}');
     const today = new Date().toISOString().split('T')[0];
 
@@ -65,13 +67,39 @@ export default function DoctorHome() {
                                 <div className="text-xs text-[#64748B] w-12 pt-1.5 flex-shrink-0">{hour}</div>
                                 <div className="flex-1">
                                     {appt ? (
-                                        <div className="px-3 py-2 rounded-xl flex items-center justify-between"
-                                            style={{ background: 'rgba(124,58,237,0.12)', border: '1px solid rgba(124,58,237,0.25)' }}>
+                                        <div
+                                            onMouseEnter={() => setHoveredSlot(hour)}
+                                            onMouseLeave={() => setHoveredSlot(null)}
+                                            className="relative px-3 py-2 rounded-xl flex items-center justify-between cursor-default"
+                                            style={{ background: 'rgba(47,124,246,0.1)', border: '1px solid rgba(47,124,246,0.22)' }}
+                                        >
+                                            <HoverPopover
+                                                open={hoveredSlot === hour}
+                                                title={`${appt.patientId?.userId?.firstName || 'Patient'} ${appt.patientId?.userId?.lastName || ''}`.trim()}
+                                                subtitle={`${hour} · 30 min consultation`}
+                                                detail={appt.notes || 'Telehealth / clinical visit'}
+                                                badge={appt.status}
+                                                badgeTone="blue"
+                                                align="left"
+                                            />
                                             <span className="text-sm font-medium text-[#0F172A]">{appt.patientId?.userId?.firstName} {appt.patientId?.userId?.lastName}</span>
                                             <StatusBadge status={appt.status} />
                                         </div>
                                     ) : (
-                                        <div className="px-3 py-2 rounded-xl" style={{ background: 'rgba(15,23,42,0.04)' }}>
+                                        <div
+                                            onMouseEnter={() => setHoveredSlot(hour)}
+                                            onMouseLeave={() => setHoveredSlot(null)}
+                                            className="relative px-3 py-2 rounded-xl cursor-default hover:bg-slate-100/80 transition-colors"
+                                            style={{ background: 'rgba(15,23,42,0.04)' }}
+                                        >
+                                            <HoverPopover
+                                                open={hoveredSlot === hour}
+                                                title={`${hour} · Open Slot`}
+                                                subtitle="Available for patient booking"
+                                                badge="Free"
+                                                badgeTone="green"
+                                                align="left"
+                                            />
                                             <span className="text-xs text-[#94A3B8]">Available</span>
                                         </div>
                                     )}

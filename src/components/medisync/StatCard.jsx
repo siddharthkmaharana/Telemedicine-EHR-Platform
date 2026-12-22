@@ -52,10 +52,10 @@ export default function StatCard({ icon: Icon, label, value, delta, color = 'tea
                         </div>
                     )}
                 </div>
-                <div className="text-2xl font-bold text-slate-900 mb-0.5">
+                <div className="text-2xl font-bold text-slate-900 dark:text-white mb-0.5">
                     {isString ? value : displayValue}
                 </div>
-                <div className="text-xs font-medium text-slate-500">
+                <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     {label}
                 </div>
             </div>

@@ -33,7 +33,7 @@ export default function DashboardLayout({
     const sidebarWidth = role === 'patient' ? 268 : 244;
 
     return (
-        <div className="flex min-h-screen bg-[#F3F6FA] text-slate-900">
+        <div className="flex min-h-screen bg-[#F3F6FA] dark:bg-[#18191D] text-slate-900 dark:text-slate-100 transition-colors duration-200">
             <Sidebar
                 navItems={navItems}
                 accentColor={accentColor}

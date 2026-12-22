@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom';
 import { FlaskConical, Activity, Pill, Calendar, FileText, Video, User } from 'lucide-react';
 import DashboardLayout from '@/components/medisync/DashboardLayout';
 import { useCurrentUser } from '@/lib/useCurrentUser';
+import { getPatientDisplayName } from '@/lib/userDisplay';
 import apiClient from '@/lib/api';
 
 const NAV_ITEMS = [
@@ -50,13 +51,14 @@ export default function PatientLayout() {
 
     const hours = new Date().getHours();
     const greeting = hours < 12 ? 'Good morning' : hours < 17 ? 'Good afternoon' : 'Good evening';
+    const patientFirst = getPatientDisplayName(user).split(' ')[0];
 
     return (
         <DashboardLayout
             navItems={NAV_ITEMS}
             accentColor="#2F7CF6"
             role="patient"
-            title={`${greeting}, ${user.name?.split(' ')[0] || 'Patient'}`}
+            title={`${greeting}, ${patientFirst}`}
             subtitle="Patient Portal"
             counts={counts}
             assistantContext={assistantContext}

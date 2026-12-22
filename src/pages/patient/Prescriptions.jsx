@@ -42,8 +42,8 @@ export default function Prescriptions() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Medicines &amp; Prescriptions</h1>
-                <p className="text-sm text-slate-500 mt-0.5">Cryptographically signed prescriptions with verifiable QR codes</p>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Medicines &amp; Prescriptions</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Cryptographically signed prescriptions with verifiable QR codes</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -59,8 +59,8 @@ export default function Prescriptions() {
                         >
                             <div className="flex items-start justify-between mb-4">
                                 <div>
-                                    <div className="font-bold text-slate-900">{rx.diagnosisSummary || 'General Prescription'}</div>
-                                    <div className="text-xs text-slate-500 mt-0.5">
+                                    <div className="font-bold text-slate-900 dark:text-white">{rx.diagnosisSummary || 'General Prescription'}</div>
+                                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                         {rx.doctorId?.userId?.firstName} {rx.doctorId?.userId?.lastName} · {new Date(rx.createdAt).toLocaleDateString()}
                                     </div>
                                 </div>
@@ -70,10 +70,10 @@ export default function Prescriptions() {
                             {meds.length > 0 && (
                                 <div className="space-y-2 mb-4">
                                     {meds.slice(0, 3).map((med, j) => (
-                                        <div key={j} className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-100">
+                                        <div key={j} className="flex items-center gap-2 text-xs px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#2A2C32] border border-slate-100 dark:border-white/[0.06]">
                                             <div className="w-2 h-2 rounded-full bg-[#2F7CF6]" />
-                                            <span className="font-semibold text-slate-900">{med.drugName}</span>
-                                            <span className="text-slate-500">{med.dosage} · {med.frequency}</span>
+                                            <span className="font-semibold text-slate-900 dark:text-white">{med.drugName}</span>
+                                            <span className="text-slate-500 dark:text-slate-400">{med.dosage} · {med.frequency}</span>
                                         </div>
                                     ))}
                                     {meds.length > 3 && <div className="text-xs text-slate-400 px-3">+{meds.length - 3} more medications</div>}
@@ -93,7 +93,7 @@ export default function Prescriptions() {
                                     whileHover={{ scale: 1.02 }}
                                     whileTap={{ scale: 0.98 }}
                                     onClick={() => setQrModal(rx)}
-                                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                    className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-[#2A2C32] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-white/10"
                                 >
                                     <QrCode size={13} />
                                 </motion.button>
@@ -104,14 +104,14 @@ export default function Prescriptions() {
             </div>
 
             {qrModal && (
-                <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setQrModal(null)}>
+                <div className="fixed inset-0 bg-slate-900/40 dark:bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={() => setQrModal(null)}>
                     <motion.div
                         initial={{ scale: 0.94, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
-                        className="bg-white rounded-3xl border border-slate-200 shadow-2xl p-8 text-center max-w-sm w-full"
+                        className="bg-white dark:bg-[#222429] rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl p-8 text-center max-w-sm w-full"
                         onClick={e => e.stopPropagation()}
                     >
-                        <h3 className="text-lg font-bold text-slate-900 mb-4">Prescription QR Code</h3>
+                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Prescription QR Code</h3>
                         <div className="w-48 h-48 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mb-4">
                             <div className="grid grid-cols-8 gap-0.5 w-40 h-40">
                                 {Array.from({ length: 64 }, (_, i) => (
@@ -119,10 +119,10 @@ export default function Prescriptions() {
                                 ))}
                             </div>
                         </div>
-                        <p className="text-xs text-slate-500">Rx ID: {qrModal._id?.slice(0, 12)}...</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">Rx ID: {qrModal._id?.slice(0, 12)}...</p>
                         <button
                             onClick={() => setQrModal(null)}
-                            className="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200"
+                            className="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold bg-slate-100 dark:bg-[#2A2C32] text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-white/10"
                         >
                             Close
                         </button>

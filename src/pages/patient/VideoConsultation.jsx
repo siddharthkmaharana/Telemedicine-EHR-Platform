@@ -26,8 +26,8 @@ export default function VideoConsultation() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Video Consultations</h1>
-                <p className="text-sm text-slate-500 mt-0.5">Encrypted peer-to-peer WebRTC telehealth rooms</p>
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Video Consultations</h1>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Encrypted peer-to-peer WebRTC telehealth rooms</p>
             </div>
 
             {loading ? (
@@ -60,14 +60,14 @@ export default function VideoConsultation() {
                             >
                                 <div className="flex items-start justify-between mb-4">
                                     <div>
-                                        <div className="font-bold text-slate-900">
+                                        <div className="font-bold text-slate-900 dark:text-white">
                                             {appt.doctorId?.userId?.firstName} {appt.doctorId?.userId?.lastName}
                                         </div>
-                                        <div className="text-xs text-slate-500 mt-0.5">{appt.doctorId?.specialization}</div>
+                                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{appt.doctorId?.specialization}</div>
                                     </div>
                                     <StatusBadge status={appt.status} />
                                 </div>
-                                <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                                <div className="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-4">
                                     <span className="flex items-center gap-1.5">
                                         <Clock size={13} />
                                         {new Date(appt.startTime).toLocaleString()}
@@ -87,7 +87,7 @@ export default function VideoConsultation() {
                                     className={`w-full py-3 rounded-full text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
                                         canJoin
                                             ? 'bg-[#2F7CF6] text-white hover:bg-blue-600 shadow-sm cursor-pointer'
-                                            : 'bg-slate-100 text-slate-400 cursor-not-allowed'
+                                            : 'bg-slate-100 dark:bg-[#2A2C32] text-slate-400 dark:text-slate-500 cursor-not-allowed'
                                     }`}
                                 >
                                     <Video size={16} />

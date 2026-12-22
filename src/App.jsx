@@ -5,6 +5,7 @@ import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-d
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { MediSyncProvider } from '@/lib/MediSyncContext';
+import { ThemeProvider } from '@/lib/ThemeContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ConsultationRoom from './pages/ConsultationRoom';
 
@@ -93,16 +94,18 @@ const AuthenticatedApp = () => {
 
 function App() {
     return (
-        <AuthProvider>
-            <MediSyncProvider>
-                <QueryClientProvider client={queryClientInstance}>
-                    <Router>
-                        <AuthenticatedApp />
-                    </Router>
-                    <Toaster />
-                </QueryClientProvider>
-            </MediSyncProvider>
-        </AuthProvider>
+        <ThemeProvider>
+            <AuthProvider>
+                <MediSyncProvider>
+                    <QueryClientProvider client={queryClientInstance}>
+                        <Router>
+                            <AuthenticatedApp />
+                        </Router>
+                        <Toaster />
+                    </QueryClientProvider>
+                </MediSyncProvider>
+            </AuthProvider>
+        </ThemeProvider>
     )
 }
 

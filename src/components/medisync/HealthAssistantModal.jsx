@@ -113,17 +113,17 @@ export default function HealthAssistantModal({
                         exit={{ opacity: 0, scale: 0.96, y: 16 }}
                         transition={{ duration: 0.2 }}
                         onClick={(e) => e.stopPropagation()}
-                        className="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
+                        className="w-full max-w-2xl bg-white dark:bg-[#222429] rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[85vh]"
                     >
                         {/* Header */}
-                        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#F8FAFC]">
+                        <div className="px-6 py-4 border-b border-slate-100 dark:border-white/[0.08] flex items-center justify-between bg-[#F8FAFC] dark:bg-[#1B1C20]">
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setMode('ai')}
                                     className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
                                         mode === 'ai'
                                             ? 'bg-[#2F7CF6] text-white shadow-sm'
-                                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                                            : 'bg-white dark:bg-[#2A2C32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10'
                                     }`}
                                 >
                                     <Sparkles size={14} />
@@ -134,7 +134,7 @@ export default function HealthAssistantModal({
                                     className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-all ${
                                         mode === 'messages'
                                             ? 'bg-[#2F7CF6] text-white shadow-sm'
-                                            : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
+                                            : 'bg-white dark:bg-[#2A2C32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10'
                                     }`}
                                 >
                                     <MessageSquare size={14} />
@@ -143,7 +143,7 @@ export default function HealthAssistantModal({
                             </div>
                             <button
                                 onClick={onClose}
-                                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+                                className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                             >
                                 <X size={16} />
                             </button>
@@ -151,16 +151,16 @@ export default function HealthAssistantModal({
 
                         {mode === 'ai' ? (
                             <>
-                                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFCFF]">
+                                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFCFF] dark:bg-[#18191D]">
                                     {messages.length === 0 ? (
                                         <div className="space-y-4">
-                                            <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-start gap-3">
+                                            <div className="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-500/15 border border-blue-100 dark:border-blue-500/25 flex items-start gap-3">
                                                 <div className="w-9 h-9 rounded-xl bg-[#2F7CF6] text-white flex items-center justify-center flex-shrink-0">
                                                     <Sparkles size={16} />
                                                 </div>
                                                 <div>
-                                                    <div className="text-sm font-semibold text-slate-900">Ask about your health or a result</div>
-                                                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                                                    <div className="text-sm font-semibold text-slate-900 dark:text-white">Ask about your health or a result</div>
+                                                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                                                         Get plain-language explanations drafted from your clinical record, vitals, and prescriptions. Always confirm treatment changes with your doctor.
                                                     </p>
                                                 </div>
@@ -171,7 +171,7 @@ export default function HealthAssistantModal({
                                                     <button
                                                         key={prompt}
                                                         onClick={() => sendAiQuery(prompt)}
-                                                        className="text-left p-3.5 rounded-2xl bg-white border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/40 transition-all text-xs font-medium text-slate-700 flex items-center justify-between gap-2"
+                                                        className="text-left p-3.5 rounded-2xl bg-white dark:bg-[#222429] border border-slate-200/80 dark:border-white/[0.08] hover:border-blue-300 dark:hover:border-blue-500/40 hover:bg-blue-50/40 dark:hover:bg-[#2A2C32] transition-all text-xs font-medium text-slate-700 dark:text-slate-200 flex items-center justify-between gap-2"
                                                     >
                                                         <span>{prompt}</span>
                                                         <ArrowRight size={13} className="text-blue-500 flex-shrink-0" />
@@ -186,7 +186,7 @@ export default function HealthAssistantModal({
                                                     className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
                                                         m.fromUser
                                                             ? 'bg-[#2F7CF6] text-white'
-                                                            : 'bg-white border border-slate-200 text-slate-800 shadow-sm'
+                                                            : 'bg-white dark:bg-[#222429] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 shadow-sm'
                                                     }`}
                                                 >
                                                     {m.text}
@@ -195,13 +195,13 @@ export default function HealthAssistantModal({
                                         ))
                                     )}
                                 </div>
-                                <div className="p-4 border-t border-slate-100 bg-white flex items-center gap-2">
+                                <div className="p-4 border-t border-slate-100 dark:border-white/[0.08] bg-white dark:bg-[#222429] flex items-center gap-2">
                                     <input
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
                                         onKeyDown={(e) => e.key === 'Enter' && sendAiQuery()}
                                         placeholder="Ask about your A1c, vitals, or medications..."
-                                        className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/80 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/30"
+                                        className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/80 dark:bg-[#2A2C32] text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/30"
                                     />
                                     <button
                                         onClick={() => sendAiQuery()}
@@ -213,19 +213,19 @@ export default function HealthAssistantModal({
                             </>
                         ) : (
                             <>
-                                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFCFF]">
+                                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFCFF] dark:bg-[#18191D]">
                                     {careMessages.map((msg) => (
                                         <div key={msg.id} className={`flex ${msg.fromDoctor ? 'justify-start' : 'justify-end'}`}>
                                             <div
                                                 className={`max-w-[85%] rounded-2xl p-4 ${
                                                     msg.fromDoctor
-                                                        ? 'bg-white border border-slate-200 text-slate-800 shadow-sm'
+                                                        ? 'bg-white dark:bg-[#222429] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-100 shadow-sm'
                                                         : 'bg-[#2F7CF6] text-white'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-2 mb-1.5">
-                                                    {msg.fromDoctor && <Stethoscope size={13} className="text-blue-600" />}
-                                                    <span className={`text-xs font-semibold ${msg.fromDoctor ? 'text-slate-900' : 'text-blue-100'}`}>
+                                                    {msg.fromDoctor && <Stethoscope size={13} className="text-blue-600 dark:text-blue-400" />}
+                                                    <span className={`text-xs font-semibold ${msg.fromDoctor ? 'text-slate-900 dark:text-white' : 'text-blue-100'}`}>
                                                         {msg.sender}
                                                     </span>
                                                     <span className={`text-[11px] ${msg.fromDoctor ? 'text-slate-400' : 'text-blue-100/80'}`}>
@@ -236,9 +236,9 @@ export default function HealthAssistantModal({
                                             </div>
                                         </div>
                                     ))}
-                                    <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-xs text-emerald-800">
+                                    <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-50/80 dark:bg-[#1F3526] border border-emerald-100 dark:border-emerald-500/20 text-xs text-emerald-800 dark:text-[#74D680]">
                                         <span className="flex items-center gap-2">
-                                            <ShieldCheck size={14} className="text-emerald-600" />
+                                            <ShieldCheck size={14} className="text-emerald-600 dark:text-[#74D680]" />
                                             HIPAA-encrypted care thread · Need a live visit?
                                         </span>
                                         <button
@@ -246,19 +246,19 @@ export default function HealthAssistantModal({
                                                 onClose();
                                                 navigate('/patient/book');
                                             }}
-                                            className="font-semibold text-emerald-700 hover:underline"
+                                            className="font-semibold text-emerald-700 dark:text-emerald-300 hover:underline"
                                         >
                                             Book appointment →
                                         </button>
                                     </div>
                                 </div>
-                                <div className="p-4 border-t border-slate-100 bg-white flex items-center gap-2">
+                                <div className="p-4 border-t border-slate-100 dark:border-white/[0.08] bg-white dark:bg-[#222429] flex items-center gap-2">
                                     <input
                                         value={careInput}
                                         onChange={(e) => setCareInput(e.target.value)}
                                         onKeyDown={(e) => e.key === 'Enter' && sendCareMessage()}
                                         placeholder="Write a message to your care team..."
-                                        className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/80 text-sm text-slate-900 placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/30"
+                                        className="flex-1 px-4 py-2.5 rounded-full bg-slate-100/80 dark:bg-[#2A2C32] text-sm text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:ring-2 focus:ring-blue-500/30"
                                     />
                                     <button
                                         onClick={sendCareMessage}

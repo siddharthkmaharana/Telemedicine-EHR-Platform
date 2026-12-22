@@ -3,7 +3,14 @@ import apiClient from './api';
 const MediSyncContext = createContext(null);
 
 export function MediSyncProvider({ children }) {
-    const [currentUser, setCurrentUser] = useState(null);
+    const [currentUser, setCurrentUser] = useState(() => {
+        try {
+            const stored = localStorage.getItem('medisync_user');
+            return stored ? JSON.parse(stored) : null;
+        } catch {
+            return null;
+        }
+    });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -14,15 +21,16 @@ export function MediSyncProvider({ children }) {
         setLoading(false);
     }, []);
 
+    const syncUser = (userData) => {
+        setCurrentUser(userData);
+    };
+
     const login = async (email, password) => {
         try {
             const response = await apiClient.post('/auth/login', { email, password });
             const { token, role, userId } = response.data;
-            
             const userData = { email, role, userId, loginTime: new Date().toISOString() };
-            
-            // For now, if name is not returned, we can use a placeholder or handle it later
-            userData.name = role.charAt(0).toUpperCase() + role.slice(1); 
+            userData.name = role.charAt(0).toUpperCase() + role.slice(1);
 
             setCurrentUser(userData);
             localStorage.setItem('medisync_token', token);
@@ -35,13 +43,14 @@ export function MediSyncProvider({ children }) {
 
     const logout = () => {
         setCurrentUser(null);
+        localStorage.removeItem('token');
         localStorage.removeItem('medisync_token');
         localStorage.removeItem('medisync_user');
         window.location.href = '/';
     };
 
     return (
-        <MediSyncContext.Provider value={{ currentUser, login, logout }}>
+        <MediSyncContext.Provider value={{ currentUser, loading, syncUser, login, logout }}>
             {children}
         </MediSyncContext.Provider>
     );

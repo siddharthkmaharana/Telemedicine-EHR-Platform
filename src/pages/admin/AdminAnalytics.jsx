@@ -3,12 +3,18 @@ import apiClient from '@/lib/api';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { motion } from 'framer-motion';
 import { Star } from 'lucide-react';
+import HoverPopover from '@/components/medisync/HoverPopover';
 
 const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload?.length) return (
-        <div className="px-3 py-2 rounded-lg text-xs" style={{ background: '#FFFFFF', border: '1px solid rgba(15,23,42,0.10)', color: '#0F172A' }}>
-            <div className="font-medium mb-1">{label}</div>
-            {payload.map((p, i) => <div key={i} style={{ color: p.color }}>{p.name}: {p.value}</div>)}
+        <div className="rounded-2xl bg-white dark:bg-[#2A2C32] border border-slate-200/90 dark:border-white/10 px-4 py-3 text-xs shadow-[0_14px_34px_-10px_rgba(15,23,42,0.18)] text-slate-900 dark:text-white">
+            <div className="font-bold text-slate-900 dark:text-white mb-1">{label}</div>
+            {payload.map((p, i) => (
+                <div key={i} className="flex items-center justify-between gap-3 text-slate-600 dark:text-slate-300">
+                    <span>{p.name}</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">{typeof p.value === 'number' && p.name?.includes('Revenue') ? `₹${p.value.toLocaleString()}` : p.value}</span>
+                </div>
+            ))}
         </div>
     );
     return null;
@@ -22,6 +28,7 @@ export default function AdminAnalytics() {
     const [appointments, setAppointments] = useState([]);
     const [doctors, setDoctors] = useState([]);
     const [prescriptions, setPrescriptions] = useState([]);
+    const [hoveredCell, setHoveredCell] = useState(null);
 
     useEffect(() => {
         Promise.all([
@@ -90,14 +97,28 @@ export default function AdminAnalytics() {
                             {heatmapData.map(row => (
                                 <tr key={row.hour}>
                                     <td className="text-xs text-[#64748B] pr-3 py-1">{row.hour}</td>
-                                    {DAYS.map(day => {
+                                    {DAYS.map((day, dayIdx) => {
                                         const val = row[day];
                                         const opacity = val / maxHeat;
+                                        const cellKey = `${row.hour}-${day}`;
+                                        const align = dayIdx === 0 ? 'left' : dayIdx >= DAYS.length - 2 ? 'right' : 'center';
                                         return (
                                             <td key={day} className="px-1 py-1">
-                                                <div className="w-12 h-8 rounded-md flex items-center justify-center text-xs font-medium transition-all hover:scale-110"
-                                                    style={{ background: `rgba(0, 217, 184, ${opacity * 0.8 + 0.05})`, color: opacity > 0.5 ? '#070B14' : '#00D9B8' }}
-                                                    title={`${val} appointments`}>
+                                                <div
+                                                    onMouseEnter={() => setHoveredCell(cellKey)}
+                                                    onMouseLeave={() => setHoveredCell(null)}
+                                                    className="relative w-12 h-8 rounded-md flex items-center justify-center text-xs font-medium transition-all hover:scale-110 cursor-pointer"
+                                                    style={{ background: `rgba(47, 124, 246, ${opacity * 0.75 + 0.08})`, color: opacity > 0.5 ? '#FFFFFF' : '#1E40AF' }}
+                                                >
+                                                    <HoverPopover
+                                                        open={hoveredCell === cellKey}
+                                                        title={`${day} · ${row.hour}`}
+                                                        subtitle={`${val} appointment${val === 1 ? '' : 's'} scheduled`}
+                                                        detail={val >= 3 ? 'High clinic demand window' : 'Standard slot availability'}
+                                                        badge={val >= 3 ? 'Peak' : 'Open'}
+                                                        badgeTone={val >= 3 ? 'amber' : 'blue'}
+                                                        align={align}
+                                                    />
                                                     {val || ''}
                                                 </div>
                                             </td>
