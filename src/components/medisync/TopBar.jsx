@@ -16,7 +16,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
     const initials = resolvedName.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'U';
 
     return (
-        <header className="sticky top-0 z-30 bg-[#F3F6FA]/90 dark:bg-[#18191D]/90 backdrop-blur-md border-b border-slate-200/70 dark:border-white/[0.07] px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 transition-colors duration-200">
+        <header className="sticky top-0 z-30 bg-[#F3F6FA]/90 dark:bg-[#18191D]/90 backdrop-blur-md px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 transition-colors duration-200">
             {role === 'patient' && navItems.length > 0 ? (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                     {navItems.slice(0, 5).map((item) => {
@@ -27,7 +27,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
                                 to={item.path}
                                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all ${
                                     isActive
-                                        ? 'bg-white dark:bg-[#2A2C32] text-slate-900 dark:text-white font-semibold shadow-sm border border-slate-200/80 dark:border-white/[0.08]'
+                                        ? 'bg-white dark:bg-[#2A2C32] text-slate-900 dark:text-white font-semibold shadow-sm'
                                         : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
                                 }`}
                             >
@@ -55,7 +55,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
                 {role === 'patient' && (
                     <button
                         onClick={() => onOpenAssistant?.()}
-                        className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#24262C] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-500 dark:text-slate-400 hover:border-blue-300 dark:hover:border-blue-500/40 hover:text-slate-800 dark:hover:text-slate-200 shadow-sm transition-all min-w-[230px]"
+                        className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#24262C] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 shadow-sm transition-all min-w-[230px]"
                     >
                         <Sparkles size={13} className="text-[#2F7CF6] dark:text-blue-400" />
                         <span>Ask about your health or a result</span>
@@ -66,7 +66,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
                 <button
                     onClick={toggleTheme}
                     title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                    className="w-9 h-9 rounded-full bg-white dark:bg-[#24262C] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm transition-all"
+                    className="w-9 h-9 rounded-full bg-white dark:bg-[#24262C] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm transition-all"
                 >
                     {theme === 'dark' ? <Sun size={15} className="text-amber-400" /> : <Moon size={15} />}
                 </button>
@@ -74,7 +74,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
                 <div className="relative">
                     <button
                         onClick={() => setNotifOpen((o) => !o)}
-                        className="relative w-9 h-9 rounded-full bg-white dark:bg-[#24262C] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm transition-all"
+                        className="relative w-9 h-9 rounded-full bg-white dark:bg-[#24262C] flex items-center justify-center text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white shadow-sm transition-all"
                     >
                         <Bell size={15} />
                         <span className="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-[#2F7CF6]" />

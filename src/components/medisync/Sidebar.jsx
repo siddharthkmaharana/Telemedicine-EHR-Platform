@@ -49,9 +49,9 @@ export default function Sidebar({
         ];
 
         return (
-            <aside className="fixed left-0 top-0 h-full z-40 flex bg-[#F3F6FA] dark:bg-[#18191D] border-r border-slate-200/80 dark:border-white/[0.07] select-none transition-colors duration-200">
+            <aside className="fixed left-0 top-0 h-full z-40 flex bg-[#F3F6FA] dark:bg-[#18191D] select-none transition-colors duration-200">
                 {/* Far-left Icon Rail */}
-                <div className="w-[62px] bg-[#ECEFF5] dark:bg-[#16171B] border-r border-slate-200/70 dark:border-white/[0.06] flex flex-col items-center py-5 justify-between">
+                <div className="w-[62px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col items-center py-5 justify-between">
                     <div className="flex flex-col items-center gap-5">
                         <button
                             onClick={() => navigate('/patient')}
@@ -103,7 +103,7 @@ export default function Sidebar({
                 </div>
 
                 {/* Contextual Clinical Sub-Sidebar */}
-                <div className="w-[206px] bg-[#F7F9FC] dark:bg-[#1B1C20] flex flex-col justify-between py-6 px-3.5 transition-colors duration-200">
+                <div className="w-[206px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col justify-between py-6 px-3.5 transition-colors duration-200">
                     <div>
                         <div className="px-2 mb-6">
                             <div className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight">Health</div>
@@ -120,9 +120,9 @@ export default function Sidebar({
                                     <Link
                                         key={item.path}
                                         to={item.path}
-                                        className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-[13.5px] transition-all ${
+                                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13.5px] transition-all ${
                                             isActive
-                                                ? 'bg-white dark:bg-[#272930] text-slate-900 dark:text-white font-semibold shadow-sm border border-slate-200/70 dark:border-white/[0.08]'
+                                                ? 'bg-white dark:bg-[#272930] text-slate-900 dark:text-white font-semibold shadow-sm'
                                                 : 'text-slate-600 dark:text-slate-400 font-medium hover:bg-white/70 dark:hover:bg-white/[0.05] hover:text-slate-900 dark:hover:text-slate-100'
                                         }`}
                                     >
@@ -146,7 +146,7 @@ export default function Sidebar({
 
                     {/* Pinned "Need help now?" card */}
                     <div className="space-y-2.5">
-                        <div className="bg-white dark:bg-[#222429] rounded-2xl p-3.5 border border-slate-200/80 dark:border-white/[0.08] shadow-sm">
+                        <div className="bg-white dark:bg-[#222429] rounded-2xl p-3.5 shadow-sm">
                             <div className="text-xs font-bold text-slate-900 dark:text-slate-100">Need help now?</div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
                                 <Phone size={11} className="text-[#2F7CF6] dark:text-blue-400" />
@@ -170,7 +170,7 @@ export default function Sidebar({
         <motion.div
             animate={{ width: collapsed ? 76 : 244 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="bg-[#F7F9FC] dark:bg-[#1B1C20] border-r border-slate-200/80 dark:border-white/[0.07] fixed left-0 top-0 h-full z-40 flex flex-col py-6 overflow-hidden transition-colors duration-200"
+            className="bg-[#F3F6FA] dark:bg-[#18191D] fixed left-0 top-0 h-full z-40 flex flex-col py-6 overflow-hidden transition-colors duration-200"
             style={{ minWidth: collapsed ? 76 : 244 }}
         >
             <div className={`flex items-center gap-3 px-4 mb-8 ${collapsed ? 'justify-center' : ''}`}>

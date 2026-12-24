@@ -171,7 +171,6 @@ const METRICS = {
 const ABOUT_TEXT = {
     Simple: 'A1c measures how much sugar is attached to your red blood cells. Because these cells live about 3 months, it shows your average, not one day.',
     Detailed: 'Hemoglobin A1c (HbA1c) reflects glycated hemoglobin across the 90–120 day lifespan of erythrocytes. An A1c of 8.4% corresponds to an estimated average glucose (eAG) near 194 mg/dL; clinical guidelines typically target ≤ 7.0% for most adults.',
-    'Español': 'La prueba A1c mide cuánta azúcar está adherida a sus glóbulos rojos. Como estas células viven unos 3 meses, muestra su promedio, no solo un día.',
 };
 
 export default function PatientHome() {
@@ -707,7 +706,7 @@ export default function PatientHome() {
 
                     <div className="flex items-center justify-between gap-2 mt-5 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
                         <div className="flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-[#1A1B20]">
-                            {['Simple', 'Detailed', 'Español'].map((mode) => (
+                            {['Simple', 'Detailed'].map((mode) => (
                                 <button
                                     key={mode}
                                     onClick={() => setExplainMode(mode)}
