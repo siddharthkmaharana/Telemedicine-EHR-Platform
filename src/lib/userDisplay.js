@@ -12,14 +12,14 @@ export function getPatientDisplayName(user = {}, patient = null) {
     const rawFirst = patient?.userId?.firstName || user?.firstName || '';
     const rawLast = patient?.userId?.lastName || user?.lastName || '';
     const isPlaceholder =
-        rawFirst.toLowerCase() === 'john' &&
-        (!rawLast || rawLast.toLowerCase() === 'doe');
+        (rawFirst.toLowerCase() === 'john' && (!rawLast || rawLast.toLowerCase() === 'doe')) ||
+        (rawFirst.toLowerCase() === 'rohan' && rawLast.toLowerCase() === 'verma');
 
     if (isDemo) {
         if (rawFirst && !isPlaceholder) {
             return `${rawFirst}${rawLast ? ` ${rawLast}` : ''}`.trim();
         }
-        return 'Rohan Verma';
+        return 'Siddharth';
     }
 
     const emailFirst = getFirstNameFromEmail(email);
@@ -28,5 +28,5 @@ export function getPatientDisplayName(user = {}, patient = null) {
     if (rawFirst && !isPlaceholder) {
         return `${rawFirst}${rawLast ? ` ${rawLast}` : ''}`.trim();
     }
-    return 'Patient';
+    return 'Siddharth';
 }

@@ -60,7 +60,7 @@ const A1C_METRIC = {
             id: 'high',
             title: 'Above Goal · Over 7.0%',
             subtitle: 'Current reading: 8.4% (eAG ~194 mg/dL)',
-            detail: 'Review morning glucose & meals with Dr. Maharana',
+            detail: 'Review morning glucose & meals with Dr. Tripathy',
             badge: 'Attention',
             badgeTone: 'amber',
             flex: 1.8,
@@ -185,11 +185,6 @@ export default function PatientHome() {
         saveQuestions(questions.filter((_, i) => i !== idx));
     };
 
-    const hours = new Date().getHours();
-    const greeting = hours < 12 ? 'Good morning' : hours < 17 ? 'Good afternoon' : 'Good evening';
-    const firstName = getPatientDisplayName(user, patient).split(' ')[0];
-    const todayFormatted = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-
     const upcoming = appointments.filter(a => ['confirmed', 'approved', 'pending'].includes(a.status)).slice(0, 3);
     const recentRx = prescriptions.slice(0, 2);
     const nextVisitText = upcoming[0]?.startTime
@@ -202,35 +197,14 @@ export default function PatientHome() {
     const minVal = Math.min(...bars.map(b => b.value)) * 0.85;
 
     return (
-        <div className="space-y-6">
-            {/* Header matching 2nd uploaded image */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl lg:text-[30px] font-bold text-slate-900 dark:text-white tracking-tight">
-                        {greeting}, {firstName}
-                    </h1>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                        {todayFormatted} · MediSync Primary Care
-                    </p>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                    <button
-                        onClick={() => navigate('/patient/book')}
-                        className="px-4 py-2 rounded-full bg-[#2F7CF6] text-white text-xs font-semibold hover:bg-blue-600 shadow-sm transition-all"
-                    >
-                        + Book Visit
-                    </button>
-                </div>
-            </div>
-
+        <div className="space-y-3.5">
             {/* Top Hero 12-Col Bento: Care Team Reply (7 cols) + Waiting on you (5 cols) */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
                 {/* Left 7 Cols: Reply from Care Team */}
                 <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="xl:col-span-7 card-surface p-6 lg:p-7 flex flex-col justify-between"
+                    className="xl:col-span-7 card-surface p-5 flex flex-col justify-between"
                 >
                     <div>
                         <div className="flex items-center justify-between gap-3">
@@ -246,16 +220,16 @@ export default function PatientHome() {
                             </button>
                         </div>
 
-                        <h2 className="text-2xl lg:text-[26px] leading-[1.25] font-bold text-slate-900 dark:text-white tracking-tight mt-4">
-                            Dr. Maharana reviewed your A1c &amp; updated your care plan
+                        <h2 className="text-xl lg:text-[23px] leading-[1.2] font-bold text-slate-900 dark:text-white tracking-tight mt-2.5">
+                            Dr. Tripathy reviewed your A1c &amp; updated your care plan
                         </h2>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">
+                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">
                             Start the adjusted evening plan tomorrow and bring your morning readings to your {nextVisitText} visit.
                         </p>
 
                         {/* Stop -> Start Medication Transition Strip */}
-                        <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                            <div className="flex-1 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] flex items-center gap-3">
+                        <div className="mt-3.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <div className="flex-1 p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] flex items-center gap-3">
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF0DF] dark:bg-[#3B2A1A] text-[#C25E12] dark:text-[#F4A259] text-[11px] font-semibold flex-shrink-0">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                                     Stop
@@ -266,11 +240,11 @@ export default function PatientHome() {
                                 </div>
                             </div>
 
-                            <div className="hidden sm:flex items-center justify-center text-slate-400 px-1">
-                                <ArrowRight size={16} />
+                            <div className="hidden sm:flex items-center justify-center text-slate-400 px-0.5">
+                                <ArrowRight size={15} />
                             </div>
 
-                            <div className="flex-1 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] flex items-center gap-3">
+                            <div className="flex-1 p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] flex items-center gap-3">
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-500/20 text-[#2563EB] dark:text-blue-300 text-[11px] font-semibold flex-shrink-0">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#2F7CF6]" />
                                     Start
@@ -288,32 +262,32 @@ export default function PatientHome() {
                     </div>
 
                     {/* Attribution & CTA Footer */}
-                    <div className="mt-6 pt-4 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
+                    <div className="mt-4 pt-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2.5 min-w-0">
                             <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563EB] dark:text-blue-300 flex items-center justify-center text-xs font-bold flex-shrink-0">
-                                SM
+                                MT
                             </div>
-                            <div>
-                                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                                    Reviewed and sent by Dr. Siddharth Maharana
+                            <div className="min-w-0">
+                                <div className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">
+                                    Reviewed and sent by Dr. Tripathy
                                 </div>
-                                <div className="text-[11px] text-slate-400 dark:text-slate-400 flex items-center gap-1 mt-0.5">
-                                    <Sparkles size={11} className="text-[#2F7CF6] dark:text-blue-400" />
-                                    <span>Drafted with AI from your check-in</span>
+                                <div className="text-[11px] text-slate-400 dark:text-slate-400 flex items-center gap-1 mt-0.5 truncate">
+                                    <Sparkles size={11} className="text-[#2F7CF6] dark:text-blue-400 flex-shrink-0" />
+                                    <span className="truncate">Drafted with AI from your check-in</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 flex-shrink-0">
                             <button
-                                onClick={() => openAssistant('Why did Dr. Maharana adjust my plan and what about my 8.4% A1c?')}
-                                className="px-4 py-2 rounded-full bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-slate-100 dark:hover:bg-[#32353E] text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm transition-all"
+                                onClick={() => openAssistant('Why did Dr. Tripathy adjust my plan and what about my 8.4% A1c?')}
+                                className="px-3.5 py-2 rounded-full bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-slate-100 dark:hover:bg-[#32353E] text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm transition-all whitespace-nowrap"
                             >
                                 Ask a question
                             </button>
                             <button
                                 onClick={() => setAckReply((v) => !v)}
-                                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold shadow-sm transition-all ${
+                                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold shadow-sm transition-all whitespace-nowrap ${
                                     ackReply
                                         ? 'bg-emerald-500 text-white'
                                         : 'bg-[#2F7CF6] hover:bg-blue-600 text-white'
@@ -331,21 +305,21 @@ export default function PatientHome() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.05 }}
-                    className="xl:col-span-5 card-surface p-6 flex flex-col justify-between"
+                    className="xl:col-span-5 card-surface p-5 flex flex-col justify-between"
                 >
                     <div>
-                        <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center justify-between mb-3">
                             <h2 className="text-lg font-bold text-slate-900 dark:text-white">Waiting on you</h2>
                             <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">3</span>
                         </div>
 
-                        <div className="space-y-3">
+                        <div className="space-y-2">
                             <button
                                 onClick={() => navigate('/patient/readings')}
-                                className="w-full text-left p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-blue-50/60 dark:hover:bg-[#32353E] transition-all flex items-center gap-3.5 group"
+                                className="w-full text-left p-2.5 lg:p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-blue-50/60 dark:hover:bg-[#32353E] transition-all flex items-center gap-3 group"
                             >
-                                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#2F7CF6] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
-                                    <Activity size={17} />
+                                <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-[#2F7CF6] dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                                    <Activity size={16} />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -360,17 +334,17 @@ export default function PatientHome() {
 
                             <button
                                 onClick={() => setQuestionsOpen((o) => !o)}
-                                className="w-full text-left p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-pink-50/50 dark:hover:bg-[#32353E] transition-all flex items-center gap-3.5 group"
+                                className="w-full text-left p-2.5 lg:p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-pink-50/50 dark:hover:bg-[#32353E] transition-all flex items-center gap-3 group"
                             >
-                                <div className="w-10 h-10 rounded-xl bg-pink-50 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center flex-shrink-0">
-                                    <MessageSquare size={17} />
+                                <div className="w-9 h-9 rounded-xl bg-pink-50 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center flex-shrink-0">
+                                    <MessageSquare size={16} />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                                         <span className="w-1.5 h-1.5 rounded-full bg-pink-500" />
                                         Visit on {nextVisitText}
                                     </div>
-                                    <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Add questions for Dr. Maharana</div>
+                                    <div className="text-sm font-bold text-slate-900 dark:text-white mt-0.5">Add questions for Dr. Tripathy</div>
                                     <div className="text-xs text-slate-500 dark:text-slate-400">{questions.length} saved · he reads them first</div>
                                 </div>
                                 <ArrowUpRight size={15} className="text-slate-400 group-hover:text-pink-500 transition-colors flex-shrink-0" />
@@ -378,10 +352,10 @@ export default function PatientHome() {
 
                             <button
                                 onClick={() => navigate('/patient/prescriptions')}
-                                className="w-full text-left p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-amber-50/50 dark:hover:bg-[#32353E] transition-all flex items-center gap-3.5 group"
+                                className="w-full text-left p-2.5 lg:p-3 rounded-2xl bg-[#F8FAFC] dark:bg-[#2A2C32] hover:bg-amber-50/50 dark:hover:bg-[#32353E] transition-all flex items-center gap-3 group"
                             >
-                                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-[#3B2A1A] text-amber-600 dark:text-[#F4A259] flex items-center justify-center flex-shrink-0">
-                                    <Pill size={17} />
+                                <div className="w-9 h-9 rounded-xl bg-amber-50 dark:bg-[#3B2A1A] text-amber-600 dark:text-[#F4A259] flex items-center justify-center flex-shrink-0">
+                                    <Pill size={16} />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -437,21 +411,21 @@ export default function PatientHome() {
             </div>
 
             {/* Bottom 3-Column Bento Row: BP Last 7 Days | New Result A1c | Today's Medicines */}
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {/* 1. Blood pressure, last 7 days */}
                 <motion.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.08 }}
-                    className="card-surface p-6 flex flex-col justify-between"
+                    className="card-surface p-5 flex flex-col justify-between"
                 >
                     <div>
                         <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Blood pressure, last 7 days</div>
-                        <div className="flex items-baseline gap-2.5 mt-1.5">
-                            <span className="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">138/86</span>
+                        <div className="flex items-baseline gap-2.5 mt-1">
+                            <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">138/86</span>
                             <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">average</span>
                         </div>
-                        <div className="mt-2.5">
+                        <div className="mt-2">
                             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FFF0DF] text-[#C25E12] dark:bg-[#3B2A1A] dark:text-[#F4A259]">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#F97316]" />
                                 Above your goal of 130/80
@@ -459,7 +433,7 @@ export default function PatientHome() {
                         </div>
 
                         {/* 7-Day Daily Strip with Blue Highlight Pill */}
-                        <div className="grid grid-cols-7 gap-1.5 mt-6 items-center">
+                        <div className="grid grid-cols-7 gap-1.5 mt-4 items-center">
                             {BP_7DAYS.map((d, idx) => {
                                 const isHovered = hoveredBpDay === d.day;
                                 const align = idx === 0 ? 'left' : idx === BP_7DAYS.length - 1 ? 'right' : 'center';
@@ -469,7 +443,7 @@ export default function PatientHome() {
                                         onMouseEnter={() => setHoveredBpDay(d.day)}
                                         onMouseLeave={() => setHoveredBpDay(null)}
                                         onClick={() => navigate('/patient/readings')}
-                                        className={`relative py-2.5 px-1 rounded-2xl text-center cursor-pointer transition-all ${
+                                        className={`relative py-2 px-1 rounded-2xl text-center cursor-pointer transition-all ${
                                             d.active
                                                 ? 'bg-gradient-to-b from-[#3B82F6] to-[#2563EB] text-white shadow-md shadow-blue-500/25'
                                                 : isHovered
@@ -487,10 +461,10 @@ export default function PatientHome() {
                                         <div className={`text-[10px] font-semibold tracking-wider ${d.active ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'}`}>
                                             {d.day}
                                         </div>
-                                        <div className={`text-xs font-bold mt-1 ${d.active ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
+                                        <div className={`text-xs font-bold mt-0.5 ${d.active ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
                                             {d.sys}
                                         </div>
-                                        <div className={`text-[11px] mt-0.5 ${d.active ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'}`}>
+                                        <div className={`text-[11px] ${d.active ? 'text-blue-100' : 'text-slate-400 dark:text-slate-500'}`}>
                                             {d.dia}
                                         </div>
                                     </div>
@@ -501,7 +475,7 @@ export default function PatientHome() {
 
                     <button
                         onClick={() => navigate('/patient/readings')}
-                        className="mt-5 text-left text-xs text-slate-500 dark:text-slate-400 hover:text-[#2F7CF6] dark:hover:text-blue-400 transition-colors"
+                        className="mt-3 text-left text-xs text-slate-500 dark:text-slate-400 hover:text-[#2F7CF6] dark:hover:text-blue-400 transition-colors"
                     >
                         Today 134/84 at 7:56 · from your cuff
                     </button>
@@ -512,7 +486,7 @@ export default function PatientHome() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.12 }}
-                    className="card-surface p-6 flex flex-col justify-between"
+                    className="card-surface p-5 flex flex-col justify-between"
                 >
                     <div>
                         <div className="flex items-center justify-between gap-2">
@@ -529,7 +503,7 @@ export default function PatientHome() {
                                 <HoverPopover
                                     open={hoveredReviewed}
                                     title="Clinician Reviewed"
-                                    subtitle="Verified by Dr. Siddharth Maharana · Mon 8:10 AM"
+                                    subtitle="Verified by Dr. Mahendra Prasad Tripathy · Mon 8:10 AM"
                                     detail="Signed & visible in your EHR record"
                                     badge="Verified"
                                     badgeTone="green"
@@ -538,15 +512,15 @@ export default function PatientHome() {
                             </div>
                         </div>
 
-                        <div className="flex items-baseline gap-2.5 mt-1.5">
-                            <span className="text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        <div className="flex items-baseline gap-2.5 mt-1">
+                            <span className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                                 {A1C_METRIC.value}
                             </span>
                             <span className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">average blood sugar</span>
                         </div>
 
                         {/* Interactive Segmented Range Bar */}
-                        <div className="mt-5">
+                        <div className="mt-4">
                             <div className="relative h-4 flex items-center gap-1">
                                 {A1C_METRIC.segments.map((seg) => (
                                     <div
@@ -582,7 +556,7 @@ export default function PatientHome() {
                                     <HoverPopover
                                         open={hoveredMarker === 'goal'}
                                         title="Personal Goal · 7.0% or below"
-                                        subtitle="Set with Dr. Siddharth Maharana"
+                                        subtitle="Set with Dr. Mahendra Prasad Tripathy"
                                         detail="Target threshold for your care plan"
                                         badge="Goal"
                                         badgeTone="blue"
@@ -608,17 +582,25 @@ export default function PatientHome() {
                                     />
                                 </div>
                             </div>
-                            <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-2">
+                            <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
                                 <span>Lab range under 5.7</span>
                                 <span>Goal 7.0</span>
                                 <span className="font-semibold text-slate-900 dark:text-white">You 8.4</span>
                             </div>
                         </div>
 
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-4">
-                            Up from 7.6% in May. Dr. Maharana added a note.
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-3">
+                            Up from 7.6% in May. Dr. Tripathy added a note.
                         </p>
                     </div>
+
+                    <button
+                        onClick={() => openAssistant('Explain my 8.4% A1c result and how it compares to my 7.0% goal')}
+                        className="mt-3 flex items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-[#2F7CF6] dark:hover:text-blue-400 transition-colors"
+                    >
+                        <span>Estimated avg glucose ~194 mg/dL</span>
+                        <ArrowRight size={13} />
+                    </button>
                 </motion.div>
 
                 {/* 3. Today's medicines (highlighted cobalt-blue card) */}
@@ -626,26 +608,26 @@ export default function PatientHome() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.16 }}
-                    className="card-clinical-blue p-6 text-white flex flex-col justify-between md:col-span-2 xl:col-span-1"
+                    className="card-clinical-blue p-5 text-white flex flex-col justify-between md:col-span-2 xl:col-span-1"
                 >
                     <div>
-                        <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center justify-between mb-2.5">
                             <h3 className="text-sm font-semibold text-blue-100">Today&apos;s medicines</h3>
                             <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-white">
                                 {takenCount} of {medicines.length} taken
                             </span>
                         </div>
 
-                        <div className="space-y-2">
+                        <div className="space-y-1">
                             {medicines.map((med) => (
                                 <button
                                     key={med.id}
                                     onClick={() => toggleMedicine(med.id)}
-                                    className="w-full text-left flex items-center justify-between gap-3 px-2.5 py-2 -mx-2.5 rounded-2xl hover:bg-white/10 transition-colors group"
+                                    className="w-full text-left flex items-center justify-between gap-3 px-2.5 py-1.5 -mx-2.5 rounded-2xl hover:bg-white/10 transition-colors group"
                                 >
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <div className={`w-9 h-9 rounded-full ${med.iconBg} ${med.iconColor} flex items-center justify-center flex-shrink-0 shadow-sm`}>
-                                            <Pill size={15} />
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        <div className={`w-8 h-8 rounded-full ${med.iconBg} ${med.iconColor} flex items-center justify-center flex-shrink-0 shadow-sm`}>
+                                            <Pill size={14} />
                                         </div>
                                         <div className="min-w-0">
                                             <div className={`text-sm font-semibold truncate transition-colors ${
@@ -685,10 +667,10 @@ export default function PatientHome() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="grid grid-cols-1 xl:grid-cols-12 gap-5"
+                className="grid grid-cols-1 xl:grid-cols-12 gap-4"
             >
-                <div className="xl:col-span-6 card-surface p-6">
-                    <div className="flex items-center justify-between mb-4">
+                <div className="xl:col-span-6 card-surface p-5">
+                    <div className="flex items-center justify-between mb-2.5">
                         <div>
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">A1c History</h3>
                             <span className="text-[11px] text-slate-400 dark:text-slate-500">Hover any bar for lab details</span>
@@ -713,7 +695,7 @@ export default function PatientHome() {
                         </div>
                     </div>
 
-                            <div className="grid gap-3 items-end h-40 pt-8" style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}>
+                            <div className="grid gap-3 items-end h-32 pt-6" style={{ gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` }}>
                                 {bars.map((bar, idx) => {
                                     const pct = Math.max(24, Math.round(((bar.value - minVal) / (maxVal - minVal || 1)) * 100));
                                     const isHovered = hoveredBar === bar.label;
@@ -754,19 +736,19 @@ export default function PatientHome() {
                             </div>
                         </div>
 
-                        <div className="xl:col-span-3 card-surface p-6 flex flex-col justify-between">
+                        <div className="xl:col-span-3 card-surface p-5 flex flex-col justify-between">
                             <div>
-                                <div className="flex items-center justify-between gap-2 mb-3">
+                                <div className="flex items-center justify-between gap-2 mb-2">
                                     <h3 className="text-base font-bold text-slate-900 dark:text-white">About this test</h3>
                                     <span className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-[#2A2C32] text-slate-600 dark:text-slate-300">
                                         General info
                                     </span>
                                 </div>
-                                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-300 leading-relaxed">
                                     {ABOUT_TEXT[explainMode]}
                                 </p>
                                 {showSources && (
-                                    <div className="mt-3 p-3 rounded-2xl bg-slate-50 dark:bg-[#2A2C32] text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                                    <div className="mt-2.5 p-2.5 rounded-2xl bg-slate-50 dark:bg-[#2A2C32] text-xs text-slate-600 dark:text-slate-300 space-y-1">
                                         <div className="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
                                             <BookOpen size={12} className="text-[#2F7CF6]" /> Clinical References
                                         </div>
@@ -775,7 +757,7 @@ export default function PatientHome() {
                                     </div>
                                 )}
                             </div>
-                            <div className="flex items-center justify-between gap-2 mt-4 pt-3">
+                            <div className="flex items-center justify-between gap-2 mt-3 pt-2">
                                 <div className="flex items-center gap-1 p-1 rounded-full bg-slate-100 dark:bg-[#1A1B20]">
                                     {['Simple', 'Detailed'].map((mode) => (
                                         <button
@@ -797,20 +779,20 @@ export default function PatientHome() {
                             </div>
                         </div>
 
-                        <div className="xl:col-span-3 card-surface p-6 flex flex-col justify-between">
+                        <div className="xl:col-span-3 card-surface p-5 flex flex-col justify-between">
                             <div>
-                                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-3">When to call today</h3>
-                                <div className="p-4 rounded-2xl bg-[#FDF0EE] dark:bg-[#332524]">
+                                <h3 className="text-base font-bold text-slate-900 dark:text-white mb-2">When to call today</h3>
+                                <div className="p-3.5 rounded-2xl bg-[#FDF0EE] dark:bg-[#332524]">
                                     <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                                         <Phone size={14} className="text-rose-600 dark:text-rose-300" />
                                         <span>Call (614) 555-0142 today</span>
                                     </div>
-                                    <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed mt-2">
+                                    <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed mt-1.5">
                                         If your home sugar stays above 300 mg/dL, or if you are very thirsty and passing a lot of urine.
                                     </p>
                                 </div>
                             </div>
-                            <div className="flex items-center justify-between mt-4 pt-3">
+                            <div className="flex items-center justify-between mt-3 pt-2">
                                 <span className="text-xs text-slate-500 dark:text-slate-400">
                                     {clarityVote ? 'Thanks!' : 'Was this clear?'}
                                 </span>

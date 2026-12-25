@@ -18,11 +18,7 @@ export default function HealthRecords() {
 
     return (
         <div className="space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Clinical Record</h1>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">AES-256 encrypted visit summaries, labs, and diagnostic reports</p>
-                </div>
+            <div className="flex justify-end">
                 <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}

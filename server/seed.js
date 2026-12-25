@@ -29,8 +29,8 @@ const seedData = async () => {
 
     // 2. Create Doctor
     const doctorUser = await User.create({
-      firstName: 'Siddharth',
-      lastName: 'Maharana',
+      firstName: 'Mahendra Prasad',
+      lastName: 'Tripathy',
       email: 'doctor@medisync.com',
       password: password,
       role: 'doctor'
@@ -47,8 +47,8 @@ const seedData = async () => {
 
     // 3. Create Patient
     const patientUser = await User.create({
-      firstName: 'Rohan',
-      lastName: 'Verma',
+      firstName: 'Siddharth',
+      lastName: '',
       email: 'patient@medisync.com',
       password: password,
       role: 'patient'

@@ -23,12 +23,19 @@ export default function HealthAssistantModal({
     const [careMessages, setCareMessages] = useState(() => {
         try {
             const saved = localStorage.getItem('medisync_care_messages');
-            if (saved) return JSON.parse(saved);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                return parsed.map((m) =>
+                    m.sender === 'Dr. Siddharth Maharana'
+                        ? { ...m, sender: 'Dr. Mahendra Prasad Tripathy' }
+                        : m
+                );
+            }
         } catch { }
         return [
             {
                 id: '1',
-                sender: 'Dr. Siddharth Maharana',
+                sender: 'Dr. Mahendra Prasad Tripathy',
                 role: 'Cardiology & Primary Care',
                 time: 'Mon 8:10 AM',
                 text: 'Your A1c went up from 7.6% to 8.4%, so your blood sugar has been higher on average since May. Keep taking your prescribed medication twice a day, and at your next visit we will review your morning readings and meals together.',
@@ -62,7 +69,7 @@ export default function HealthAssistantModal({
         if (q.includes('call') || q.includes('urgent') || q.includes('nurse')) {
             return `Call the 24-hour nurse line at (614) 555-0142 today if your home blood sugar stays above 300 mg/dL, or if you feel unusually thirsty, nauseous, dizzy, or are passing a lot of urine.`;
         }
-        return `Based on your MediSync record (BP ${bp}, Pulse ${pulse}, latest A1c 8.4%), your care team recommends continuing your prescribed plan and logging morning readings before your next visit. You can also message Dr. Maharana directly in the Messages tab or book a video follow-up.`;
+        return `Based on your MediSync record (BP ${bp}, Pulse ${pulse}, latest A1c 8.4%), your care team recommends continuing your prescribed plan and logging morning readings before your next visit. You can also message Dr. Tripathy directly in the Messages tab or book a video follow-up.`;
     };
 
     const sendAiQuery = (text) => {

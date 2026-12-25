@@ -73,7 +73,7 @@ exports.login = async (req, res) => {
       user: {
         userId: user._id,
         role: user.role,
-        name: `${user.firstName} ${user.lastName}`,
+        name: `${user.firstName}${user.lastName ? ` ${user.lastName}` : ''}`.trim(),
         firstName: user.firstName,
         lastName: user.lastName,
         email: user.email

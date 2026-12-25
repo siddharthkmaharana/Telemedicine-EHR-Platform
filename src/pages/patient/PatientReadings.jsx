@@ -345,32 +345,6 @@ export default function PatientReadings() {
 
     return (
         <div className="space-y-5">
-            {/* Page Header matching 2nd photo */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-                <div>
-                    <h1 className="text-2xl lg:text-[28px] font-bold text-slate-900 dark:text-white tracking-tight">
-                        Readings
-                    </h1>
-                    <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                        {config.subtitle}
-                    </p>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                    {savedToast && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-[#1F3526] text-emerald-700 dark:text-[#74D680] text-xs font-semibold border border-emerald-200 dark:border-emerald-500/20">
-                            <CheckCircle2 size={13} /> Saved
-                        </span>
-                    )}
-                    <button
-                        onClick={() => setLogModalOpen(true)}
-                        className="flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2F7CF6] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold shadow-md shadow-blue-500/25 transition-all"
-                    >
-                        <Plus size={15} /> Log a reading
-                    </button>
-                </div>
-            </div>
-
             {/* Metric Selector & Range Toolbar */}
             <div className="flex flex-wrap items-center justify-between gap-3 bg-white/85 dark:bg-[#222429]/90 rounded-2xl p-2 shadow-sm">
                 <div className="flex items-center gap-1 flex-wrap">
@@ -395,7 +369,12 @@ export default function PatientReadings() {
                     })}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                    {savedToast && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-[#1F3526] text-emerald-700 dark:text-[#74D680] text-xs font-semibold">
+                            <CheckCircle2 size={13} /> Saved
+                        </span>
+                    )}
                     <div className="flex items-center gap-1 p-1 rounded-full bg-slate-100/90 dark:bg-[#18191D]">
                         {[
                             { id: '7d', label: '7 days' },
@@ -422,6 +401,13 @@ export default function PatientReadings() {
                     >
                         {viewMode === 'chart' ? <List size={13} /> : <LineChartIcon size={13} />}
                         <span>{viewMode === 'chart' ? 'Table view' : 'Chart view'}</span>
+                    </button>
+
+                    <button
+                        onClick={() => setLogModalOpen(true)}
+                        className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#2F7CF6] hover:bg-blue-600 text-white text-xs font-semibold shadow-sm transition-all"
+                    >
+                        <Plus size={13} /> Log a reading
                     </button>
                 </div>
             </div>

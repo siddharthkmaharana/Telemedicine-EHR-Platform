@@ -8,8 +8,10 @@ import {
     Stethoscope,
     Home,
     Activity,
+    Pill,
     Sparkles,
     MessageSquare,
+    FileText,
     Users,
     HelpCircle,
     Phone,
@@ -80,8 +82,10 @@ export default function Sidebar({
         const railItems = [
             { icon: Home, label: 'Home', active: location.pathname === '/patient', onClick: () => navigate('/patient') },
             { icon: Activity, label: 'Readings', active: location.pathname === '/patient/readings', onClick: () => navigate('/patient/readings') },
+            { icon: Pill, label: 'Medicines', active: location.pathname === '/patient/prescriptions', onClick: () => navigate('/patient/prescriptions') },
             { icon: Sparkles, label: 'Ask AI', onClick: () => onOpenAssistant?.() },
             { icon: MessageSquare, label: 'Messages', badge: 1, onClick: () => onOpenMessages?.() },
+            { icon: FileText, label: 'Records', active: location.pathname === '/patient/records', onClick: () => navigate('/patient/records') },
             { icon: Users, label: 'Care Team', active: location.pathname === '/patient/book', onClick: () => navigate('/patient/book') },
         ];
         const initials = patientDisplayName.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2) || 'P';
@@ -89,16 +93,18 @@ export default function Sidebar({
         return (
             <aside className="fixed left-0 top-0 h-full z-40 flex bg-[#F3F6FA] dark:bg-[#18191D] select-none transition-colors duration-200">
                 {/* Far-left Icon Rail matching uploaded layout */}
-                <div className="w-[62px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col items-center py-5 justify-between">
-                    <button
-                        onClick={() => navigate('/patient')}
-                        title="MediSync Health"
-                        className="w-10 h-10 rounded-full bg-[#3B82F6] text-white flex items-center justify-center shadow-md shadow-blue-500/25 hover:scale-105 transition-transform"
-                    >
-                        <Stethoscope size={19} />
-                    </button>
+                <div className="w-[62px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col items-center pt-4 pb-4 justify-between">
+                    <div className="h-[50px] flex items-center justify-center">
+                        <button
+                            onClick={() => navigate('/patient')}
+                            title="MediSync Health"
+                            className="w-11 h-11 rounded-full bg-[#3B82F6] text-white flex items-center justify-center shadow-md shadow-blue-500/25 hover:scale-105 transition-transform"
+                        >
+                            <Stethoscope size={20} />
+                        </button>
+                    </div>
 
-                    <div className="flex flex-col items-center gap-3">
+                    <div className="flex flex-col items-center gap-2">
                         {railItems.map((item) => (
                             <button
                                 key={item.label}
@@ -140,16 +146,28 @@ export default function Sidebar({
                         {railMenuOpen && (
                             <div className="absolute left-14 bottom-2 w-44 rounded-2xl bg-white dark:bg-[#24262C] shadow-xl p-2 z-50 border border-slate-200/70 dark:border-white/10 space-y-1">
                                 <button
-                                    onClick={() => { setRailMenuOpen(false); navigate('/patient/profile'); }}
+                                    onClick={() => { setRailMenuOpen(false); navigate('/patient/prescriptions'); }}
                                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.06]"
                                 >
-                                    My Profile
+                                    Medicines &amp; Rx
+                                </button>
+                                <button
+                                    onClick={() => { setRailMenuOpen(false); navigate('/patient/records'); }}
+                                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.06]"
+                                >
+                                    Clinical Record
                                 </button>
                                 <button
                                     onClick={() => { setRailMenuOpen(false); navigate('/patient/video'); }}
                                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.06]"
                                 >
                                     Video Care
+                                </button>
+                                <button
+                                    onClick={() => { setRailMenuOpen(false); navigate('/patient/profile'); }}
+                                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.06]"
+                                >
+                                    My Profile
                                 </button>
                                 <button
                                     onClick={logout}
@@ -171,27 +189,29 @@ export default function Sidebar({
                     </div>
                 </div>
 
-                {/* Contextual Care Team Sub-Sidebar (matching 2nd picture) */}
-                <div className="w-[214px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col justify-between py-6 px-4 transition-colors duration-200 overflow-y-auto">
-                    <div className="space-y-6">
+                {/* Contextual Care Team Sub-Sidebar */}
+                <div className="w-[214px] bg-[#F3F6FA] dark:bg-[#18191D] flex flex-col justify-between pt-4 pb-5 px-4 transition-colors duration-200 overflow-y-auto">
+                    <div className="space-y-5">
                         {/* Care team header & clinicians */}
                         <div>
-                            <div className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Care team</div>
-                            <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                                MediSync Primary Care
+                            <div className="h-[50px] flex flex-col justify-center">
+                                <div className="text-[20px] font-bold text-slate-900 dark:text-white tracking-tight leading-tight">Care team</div>
+                                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-tight truncate">
+                                    MediSync Primary Care
+                                </div>
                             </div>
 
-                            <div className="mt-4 space-y-3.5">
+                            <div className="mt-3.5 space-y-3">
                                 <button
                                     onClick={() => navigate('/patient/book')}
                                     className="w-full text-left flex items-center gap-3 group"
                                 >
                                     <div className="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-500/20 text-[#2563EB] dark:text-blue-300 flex items-center justify-center text-xs font-bold flex-shrink-0">
-                                        SM
+                                        MT
                                     </div>
                                     <div className="min-w-0">
                                         <div className="text-[13px] font-semibold text-slate-900 dark:text-white truncate group-hover:text-[#2F7CF6] transition-colors">
-                                            Dr. Siddharth Maharana
+                                            Dr. Mahendra Prasad Tripathy
                                         </div>
                                         <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                                             Family physician

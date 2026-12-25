@@ -41,11 +41,6 @@ export default function Prescriptions() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Medicines &amp; Prescriptions</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Cryptographically signed prescriptions with verifiable QR codes</p>
-            </div>
-
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {prescriptions.map((rx, i) => {
                     const meds = rx.medications || [];

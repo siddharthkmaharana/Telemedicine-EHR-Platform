@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { FlaskConical, Activity, Pill, Calendar, FileText, Video, User } from 'lucide-react';
 import DashboardLayout from '@/components/medisync/DashboardLayout';
 import { useCurrentUser } from '@/lib/useCurrentUser';
@@ -18,6 +18,7 @@ const NAV_ITEMS = [
 
 export default function PatientLayout() {
     const user = useCurrentUser('patient');
+    const location = useLocation();
     const [counts, setCounts] = useState({ '/patient': 2 });
     const [assistantContext, setAssistantContext] = useState({});
 
@@ -52,14 +53,48 @@ export default function PatientLayout() {
     const hours = new Date().getHours();
     const greeting = hours < 12 ? 'Good morning' : hours < 17 ? 'Good afternoon' : 'Good evening';
     const patientFirst = getPatientDisplayName(user).split(' ')[0];
+    const todayFormatted = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+
+    const routeHeaders = {
+        '/patient': {
+            title: `${greeting}, ${patientFirst}`,
+            subtitle: `${todayFormatted} · MediSync Primary Care`,
+        },
+        '/patient/readings': {
+            title: 'Readings',
+            subtitle: 'From your cuff, glucometer, and manual logs',
+        },
+        '/patient/prescriptions': {
+            title: 'Medicines & Prescriptions',
+            subtitle: 'Cryptographically signed prescriptions with verifiable QR codes',
+        },
+        '/patient/book': {
+            title: 'Plan & Book a Visit',
+            subtitle: 'Choose a specialty, doctor, and time slot for your telehealth or clinic visit',
+        },
+        '/patient/records': {
+            title: 'Clinical Record',
+            subtitle: 'AES-256 encrypted visit summaries, labs, and diagnostic reports',
+        },
+        '/patient/video': {
+            title: 'Video Consultations',
+            subtitle: 'Encrypted peer-to-peer WebRTC telehealth rooms',
+        },
+        '/patient/profile': {
+            title: 'My Profile',
+            subtitle: 'Personal health details, allergies, and emergency contacts',
+        },
+    };
+
+    const activeHeader = routeHeaders[location.pathname] || routeHeaders['/patient'];
 
     return (
         <DashboardLayout
             navItems={NAV_ITEMS}
             accentColor="#2F7CF6"
             role="patient"
-            title={`${greeting}, ${patientFirst}`}
-            subtitle="Patient Portal"
+            title={activeHeader.title}
+            subtitle={activeHeader.subtitle}
             counts={counts}
             assistantContext={assistantContext}
         >

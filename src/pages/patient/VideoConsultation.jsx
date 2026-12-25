@@ -25,11 +25,6 @@ export default function VideoConsultation() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Video Consultations</h1>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Encrypted peer-to-peer WebRTC telehealth rooms</p>
-            </div>
-
             {loading ? (
                 <div className="space-y-3">{[1, 2].map(i => <div key={i} className="card-surface h-28 shimmer" />)}</div>
             ) : appointments.length === 0 ? (

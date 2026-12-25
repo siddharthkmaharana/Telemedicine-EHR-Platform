@@ -54,7 +54,7 @@ export default function DashboardLayout({
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="flex-1 p-6 lg:p-8 overflow-x-hidden max-w-[1440px] w-full mx-auto"
+                    className="flex-1 px-5 lg:px-7 pt-1.5 pb-6 overflow-x-hidden max-w-[1440px] w-full mx-auto"
                 >
                     {typeof children === 'function'
                         ? children({ openAssistant, openMessages })
