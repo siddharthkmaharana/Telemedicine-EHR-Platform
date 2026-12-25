@@ -19,7 +19,7 @@ export default function TopBar({ title, subtitle, role = 'patient', navItems = [
         <header className="sticky top-0 z-30 bg-[#F3F6FA]/90 dark:bg-[#18191D]/90 backdrop-blur-md px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 transition-colors duration-200">
             {role === 'patient' && navItems.length > 0 ? (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    {navItems.slice(0, 5).map((item) => {
+                    {navItems.slice(0, 6).map((item) => {
                         const isActive = location.pathname === item.path;
                         return (
                             <Link

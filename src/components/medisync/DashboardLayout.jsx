@@ -30,7 +30,7 @@ export default function DashboardLayout({
         setAssistantOpen(true);
     };
 
-    const sidebarWidth = role === 'patient' ? 268 : 244;
+    const sidebarWidth = role === 'patient' ? 276 : 244;
 
     return (
         <div className="flex min-h-screen bg-[#F3F6FA] dark:bg-[#18191D] text-slate-900 dark:text-slate-100 transition-colors duration-200">
